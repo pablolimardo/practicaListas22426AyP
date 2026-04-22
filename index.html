@@ -36,9 +36,6 @@ nav{background:var(--card);border-bottom:2px solid var(--border);position:sticky
 .nb:hover,.nb.on{color:var(--gr);border-bottom-color:var(--gr);}
 main{max-width:960px;margin:0 auto;padding:30px 16px 80px;}
 section{margin-bottom:64px;}
-.s-eye{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gr);margin-bottom:8px;}
-.s-h2{font-size:clamp(18px,3vw,26px);font-weight:800;color:var(--dk);margin-bottom:6px;}
-.div{height:2px;background:linear-gradient(90deg,var(--gr),transparent);border-radius:2px;margin-bottom:22px;}
 .hora-hdr{border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
 .hh1{background:var(--gr);}
 .hh2{background:var(--am2);}
@@ -65,12 +62,18 @@ section{margin-bottom:64px;}
 .st{color:#a14f00;}
 .nm{color:#1d4ed8;}
 .fn{color:#6d28d9;}
+/* FORMATO HINT */
+.fmt-hint{display:inline-flex;align-items:center;gap:5px;background:var(--am4);border:1px solid var(--am3);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--am2);font-family:var(--mono);margin-bottom:10px;}
+.fmt-hint b{color:var(--am2);}
+/* ESCRITORIO */
 .escritorio{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:15px 17px;margin-top:12px;}
-.esc-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-bottom:12px;font-weight:700;}
-.esc-grid{display:grid;gap:9px;}
-.esc-row{display:flex;align-items:center;gap:8px;}
-.esc-step{font-family:var(--mono);font-size:11px;background:var(--gr);color:#fff;border-radius:6px;padding:5px 9px;min-width:100px;text-align:center;font-weight:700;flex-shrink:0;}
-.esc-line{flex:1;border:none;border-bottom:2px solid var(--border);background:transparent;font-family:var(--mono);font-size:13px;color:var(--txt);padding:4px 6px;outline:none;}
+.esc-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-bottom:6px;font-weight:700;}
+.esc-grid{display:grid;gap:8px;margin-top:8px;}
+.esc-row{display:flex;align-items:stretch;gap:8px;}
+.esc-step{font-family:var(--mono);font-size:11px;background:var(--gr);color:#fff;border-radius:6px;padding:5px 9px;min-width:106px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;text-align:center;line-height:1.3;}
+.esc-col{flex:1;display:flex;flex-direction:column;gap:3px;}
+.esc-hint{font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:4px;}
+.esc-line{width:100%;border:none;border-bottom:2px solid var(--border);background:transparent;font-family:var(--mono);font-size:13px;color:var(--txt);padding:4px 6px;outline:none;}
 .esc-line:focus{border-bottom-color:var(--gr);}
 .check-btn{background:var(--gr);color:#fff;border:none;font-family:var(--sans);font-size:13px;font-weight:700;padding:8px 18px;border-radius:7px;cursor:pointer;margin-top:10px;transition:background .2s;}
 .check-btn:hover{background:var(--gr2);}
@@ -88,12 +91,9 @@ section{margin-bottom:64px;}
 .cg{background:var(--gr3);color:var(--gr2);}
 .ca{background:var(--am3);color:var(--am2);}
 .cb{background:var(--bl3);color:var(--bl2);}
-.nota{background:var(--am4);border-left:4px solid var(--am);border-radius:0 7px 7px 0;padding:10px 14px;margin:10px 0;font-size:13px;}
-.nota b{color:var(--am2);}
-.tip{background:var(--gr4);border-left:4px solid var(--gr2);border-radius:0 7px 7px 0;padding:9px 13px;margin:9px 0;font-size:13px;color:var(--gr2);}
 footer{text-align:center;padding:24px;border-top:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;background:var(--bg2);}
 footer b{color:var(--dk);}
-@media(max-width:640px){h1{font-size:22px;}main{padding:20px 13px 60px;}.act-num{font-size:18px;height:52px;}.code{font-size:11px;}nav{top:44px;}.nb{font-size:9px;padding:9px 8px;}}
+@media(max-width:640px){h1{font-size:22px;}main{padding:20px 13px 60px;}.act-num{font-size:18px;height:52px;}.code{font-size:11px;}nav{top:44px;}.nb{font-size:9px;padding:9px 8px;}.esc-step{min-width:80px;font-size:10px;}}
 @media(min-width:641px){.hero{padding:48px 24px 38px;}main{padding:32px 24px 90px;}}
 @media print{@page{margin:1.5cm 1.2cm;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 body{background:#fff!important;color:#000!important;font-size:9.5pt;}
@@ -102,12 +102,13 @@ body{background:#fff!important;color:#000!important;font-size:9.5pt;}
 h1{color:#fff!important;font-size:16pt;}.h-gr{color:#fff!important;}
 .hero-desc,.hero-eye,.hero-tags{display:none!important;}
 .act{border:1pt solid #ccc!important;background:#fff!important;break-inside:avoid;margin-bottom:8pt;}
-.act-hdr{border-bottom:1pt solid #ccc!important;}.act-num{color:#000!important;}
-.act-tit{color:#000!important;}
+.act-hdr{border-bottom:1pt solid #ccc!important;}.act-num{color:#000!important;}.act-tit{color:#000!important;}
 .code{background:#f8f8f8!important;color:#000!important;border:1pt solid #ddd!important;border-left:2pt solid #555!important;font-size:7.5pt!important;padding:5pt!important;}
 .escritorio{background:#f8f8f8!important;border:1pt solid #ccc!important;}
 .esc-step{background:#444!important;color:#fff!important;}
-.esc-line{border-bottom:1pt solid #aaa!important;min-width:200pt;}
+.esc-line{border-bottom:1pt solid #aaa!important;}
+.esc-hint{color:#555!important;}
+.fmt-hint{background:#fff8e6!important;border:1pt solid #ddd!important;color:#555!important;}
 .resp-area{border:1pt solid #ccc!important;min-height:50pt;}
 .solucion{display:block!important;background:#f0f8f0!important;border:1pt solid #ccc!important;}
 section{break-inside:avoid;}.hora-hdr{background:#333!important;}}
@@ -127,11 +128,11 @@ section{break-inside:avoid;}.hora-hdr{background:#333!important;}}
   <div class="hero-in">
     <div class="hero-eye"><span class="eye-dot"></span>Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot; 3 horas c&aacute;tedra</div>
     <h1>Pr&aacute;ctica de <span class="h-gr">Escritorio</span></h1>
-    <p class="hero-desc">Listas &middot; Pilas &middot; Colas &mdash; Traz&aacute; el c&oacute;digo l&iacute;nea por l&iacute;nea y determin&aacute; la salida antes de ejecutarlo. La prueba de escritorio es la habilidad m&aacute;s importante de un programador.</p>
+    <p class="hero-desc">Traz&aacute; el c&oacute;digo l&iacute;nea por l&iacute;nea en papel y determin&aacute; la salida antes de tipear. Cada campo tiene una guia en gris que te indica qu&eacute; formato se espera.</p>
     <div class="hero-tags">
       <span class="tag tag-gr">Listas</span><span class="tag tag-gr">Indices</span><span class="tag tag-gr">append/pop</span>
       <span class="tag tag-gr">sort/sorted</span><span class="tag tag-gr">enumerate</span>
-      <span class="tag tag-am">Pilas LIFO</span><span class="tag tag-am">push/pop/peek</span>
+      <span class="tag tag-am">Pilas LIFO</span>
       <span class="tag" style="border-color:rgba(96,165,250,.4);color:rgba(96,165,250,.9);">Colas FIFO</span>
     </div>
   </div>
@@ -156,7 +157,8 @@ section{break-inside:avoid;}.hora-hdr{background:#333!important;}}
 <div class="act-dif d1">Facil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Dada la siguiente lista, <b>anota en el papel que imprime cada print()</b>. Recordá: los indices empiezan en 0, y los negativos cuentan desde el final.</p>
+<p class="enunciado">Dada la siguiente lista, <b>anota en el papel que imprime cada print()</b>. Recordá: los indices empiezan en 0, y los negativos cuentan desde el final (-1 es el ultimo).</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Escribi solo el valor que imprime. Ej: 42.3 &nbsp;|&nbsp; [44.8, 47.2] &nbsp;|&nbsp; 7</div>
 <div class="code"><span class="cm"># Niveles de la represa (metros) — 7 dias</span>
 niveles = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span class="nm">44.8</span>, <span class="nm">47.2</span>, <span class="nm">46.0</span>, <span class="nm">48.5</span>, <span class="nm">49.1</span>]
 
@@ -169,39 +171,63 @@ niveles = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span cla
 <span class="fn">print</span>(niveles[<span class="nm">4</span>:])
 <span class="fn">print</span>(<span class="fn">len</span>(niveles))</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">print [0]</div>
-<input class="esc-line" id="a1_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Un numero decimal</div>
+<input class="esc-line" id="a1_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [3]</div>
-<input class="esc-line" id="a1_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Un numero decimal</div>
+<input class="esc-line" id="a1_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [-1]</div>
-<input class="esc-line" id="a1_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; -1 = el ultimo elemento</div>
+<input class="esc-line" id="a1_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [-2]</div>
-<input class="esc-line" id="a1_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; -2 = el penultimo</div>
+<input class="esc-line" id="a1_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [2:5]</div>
-<input class="esc-line" id="a1_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Una lista: [x, x, x]</div>
+<input class="esc-line" id="a1_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [:3]</div>
-<input class="esc-line" id="a1_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Una lista: [x, x, x]</div>
+<input class="esc-line" id="a1_5" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [4:]</div>
-<input class="esc-line" id="a1_6" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Una lista desde el indice 4 hasta el final</div>
+<input class="esc-line" id="a1_6" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">len</div>
-<input class="esc-line" id="a1_7" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Un numero entero</div>
+<input class="esc-line" id="a1_7" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk1()">&#10003; Verificar</button>
@@ -218,7 +244,8 @@ niveles = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span cla
 <div class="act-dif d1">Facil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">La lista se modifica en varias lineas. <b>Dibuja en el papel el estado de la lista despues de cada operacion</b> y determina que imprime cada print().</p>
+<p class="enunciado">La lista se modifica varias veces. <b>Dibuja en el papel el estado de la lista despues de cada operacion</b> y determina que imprime cada print().</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Lista completa: ["elem1", "elem2"] &nbsp;|&nbsp; Valor suelto: temperatura &nbsp;|&nbsp; Numero: 4</div>
 <div class="code">alertas = [<span class="st">"nivel alto"</span>, <span class="st">"caudal"</span>, <span class="st">"sensor B"</span>]
 
 alertas.<span class="fn">append</span>(<span class="st">"temperatura"</span>)
@@ -232,27 +259,42 @@ alertas.<span class="fn">insert</span>(<span class="nm">0</span>, <span class="s
 <span class="fn">print</span>(alertas[<span class="nm">0</span>])
 <span class="fn">print</span>(<span class="fn">len</span>(alertas))</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">print alertas</div>
-<input class="esc-line" id="a2_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; La lista completa despues del append()</div>
+<input class="esc-line" id="a2_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print ultimo</div>
-<input class="esc-line" id="a2_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El valor que pop() saco y guardo en "ultimo"</div>
+<input class="esc-line" id="a2_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print alertas</div>
-<input class="esc-line" id="a2_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; La lista sin el elemento que pop() saco</div>
+<input class="esc-line" id="a2_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print [0]</div>
-<input class="esc-line" id="a2_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El elemento que insert(0,...) puso al principio</div>
+<input class="esc-line" id="a2_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print len</div>
-<input class="esc-line" id="a2_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Cuantos elementos tiene la lista ahora</div>
+<input class="esc-line" id="a2_4" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk2()">&#10003; Verificar</button>
@@ -269,34 +311,47 @@ alertas.<span class="fn">insert</span>(<span class="nm">0</span>, <span class="s
 <div class="act-dif d2">Medio</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Este es el error mas comun con listas ordenadas. <b>Presta atencion a cual lista cambia y cual queda igual</b> despues de cada operacion.</p>
+<p class="enunciado">Este es el error mas comun con listas ordenadas. <b>Presta atencion: sorted() crea una lista NUEVA sin tocar la original. sort() modifica la original directamente.</b></p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Escribi la lista completa en orden, ej: [42.3, 44.8, 45.1, 47.2, 48.5]</div>
 <div class="code">lecturas = [<span class="nm">48.5</span>, <span class="nm">42.3</span>, <span class="nm">47.2</span>, <span class="nm">44.8</span>, <span class="nm">45.1</span>]
 
-copia = <span class="fn">sorted</span>(lecturas)
+copia = <span class="fn">sorted</span>(lecturas)   <span class="cm"># crea lista nueva, NO toca lecturas</span>
 <span class="fn">print</span>(copia)       <span class="cm"># A</span>
-<span class="fn">print</span>(lecturas)    <span class="cm"># B</span>
+<span class="fn">print</span>(lecturas)    <span class="cm"># B — Cambio o no?</span>
 
-lecturas.<span class="fn">sort</span>(reverse=<span class="kw">True</span>)
+lecturas.<span class="fn">sort</span>(reverse=<span class="kw">True</span>)  <span class="cm"># modifica lecturas en su lugar</span>
 <span class="fn">print</span>(lecturas)    <span class="cm"># C</span>
-<span class="fn">print</span>(copia)       <span class="cm"># D</span></div>
+<span class="fn">print</span>(copia)       <span class="cm"># D — sort() toco a copia?</span></div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">print A (copia)</div>
-<input class="esc-line" id="a3_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Lista nueva ordenada de menor a mayor</div>
+<input class="esc-line" id="a3_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print B (lecturas)</div>
-<input class="esc-line" id="a3_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; sorted() NO toco a lecturas — sigue igual que al principio</div>
+<input class="esc-line" id="a3_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print C (lecturas)</div>
-<input class="esc-line" id="a3_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; sort(reverse=True) la ordeno de mayor a menor</div>
+<input class="esc-line" id="a3_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print D (copia)</div>
-<input class="esc-line" id="a3_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; sort() no toco a copia — sigue igual que en A</div>
+<input class="esc-line" id="a3_3" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk3()">&#10003; Verificar</button>
@@ -308,15 +363,16 @@ lecturas.<span class="fn">sort</span>(reverse=<span class="kw">True</span>)
 <div class="act-num">4</div>
 <div class="act-meta">
 <div class="act-tag"><span class="chip cg">Listas</span> for + enumerate + acumulador</div>
-<div class="act-tit">Traza el for completo — vuelta por vuelta</div>
+<div class="act-tit">Traza el for vuelta por vuelta</div>
 </div>
 <div class="act-dif d2">Medio</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Traza el bucle <b>iteracion por iteracion</b>. Para cada vuelta, anota el valor de i, nivel, si se imprime algo y como cambian los acumuladores.</p>
+<p class="enunciado">Traza el bucle <b>iteracion por iteracion</b>. El if solo imprime cuando el nivel supera el LIMITE. Cuando no se cumple, <b>escribi la palabra "nada"</b> en el campo.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Si el if NO se cumple: escribi "nada" &nbsp;|&nbsp; Si SI se cumple: escribi el texto exacto que imprime</div>
 <div class="code">niveles = [<span class="nm">42.3</span>, <span class="nm">50.1</span>, <span class="nm">45.8</span>, <span class="nm">47.5</span>]
-LIMITE = <span class="nm">48.0</span>
-total = <span class="nm">0</span>
+LIMITE  = <span class="nm">48.0</span>
+total   = <span class="nm">0</span>
 alarmas = <span class="nm">0</span>
 
 <span class="kw">for</span> i, nivel <span class="kw">in</span> <span class="fn">enumerate</span>(niveles):
@@ -329,31 +385,49 @@ promedio = total / <span class="fn">len</span>(niveles)
 <span class="fn">print</span>(<span class="st">f"Promedio: {promedio} m"</span>)
 <span class="fn">print</span>(<span class="st">f"Alarmas: {alarmas}"</span>)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
-<div class="esc-step">i=0 (42.3)</div>
-<input class="esc-line" id="a4_0" placeholder="?">
+<div class="esc-step">i=0  nivel=42.3</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; 42.3 > 48? NO -> escribi "nada"</div>
+<input class="esc-line" id="a4_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">i=1 (50.1)</div>
-<input class="esc-line" id="a4_1" placeholder="?">
+<div class="esc-step">i=1  nivel=50.1</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; 50.1 > 48? SI -> el texto del print con f-string</div>
+<input class="esc-line" id="a4_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">i=2 (45.8)</div>
-<input class="esc-line" id="a4_2" placeholder="?">
+<div class="esc-step">i=2  nivel=45.8</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; 45.8 > 48? NO -> escribi "nada"</div>
+<input class="esc-line" id="a4_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">i=3 (47.5)</div>
-<input class="esc-line" id="a4_3" placeholder="?">
+<div class="esc-step">i=3  nivel=47.5</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; 47.5 > 48? NO -> escribi "nada"</div>
+<input class="esc-line" id="a4_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">promedio</div>
-<input class="esc-line" id="a4_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; (42.3+50.1+45.8+47.5)/4 = ?</div>
+<input class="esc-line" id="a4_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">alarmas</div>
-<input class="esc-line" id="a4_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Cuantas veces se cumplio el if</div>
+<input class="esc-line" id="a4_5" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk4()">&#10003; Verificar</button>
@@ -370,10 +444,11 @@ promedio = total / <span class="fn">len</span>(niveles)
 <div class="act-dif d3">Dificil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Traza el algoritmo del maximo paso a paso. <b>Despues de cada comparacion, anota si "maximo" cambia o no, y por que.</b> Ojo con la condicion: es > (estrictamente mayor), no >=.</p>
+<p class="enunciado">Traza el algoritmo del maximo paso a paso. Para cada vuelta, <b>anota si la comparacion es verdadera o falsa, y cual es el valor de "maximo" al terminar esa vuelta.</b> Ojo: la condicion es > (estrictamente mayor), no >=.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Escribi si la condicion se cumple y el valor de maximo al final de esa linea. Ej: SI -> maximo=41.2</div>
 <div class="code">caudales = [<span class="nm">35.0</span>, <span class="nm">28.5</span>, <span class="nm">41.2</span>, <span class="nm">38.7</span>, <span class="nm">41.2</span>]
 
-maximo  = caudales[<span class="nm">0</span>]
+maximo  = caudales[<span class="nm">0</span>]   <span class="cm"># arranca con el primer valor</span>
 pos_max = <span class="nm">0</span>
 
 <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(caudales)):
@@ -384,39 +459,63 @@ pos_max = <span class="nm">0</span>
 <span class="fn">print</span>(<span class="st">f"Caudal maximo: {maximo} m3/h"</span>)
 <span class="fn">print</span>(<span class="st">f"Ocurrio en hora: {pos_max + 1}"</span>)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">inicio</div>
-<input class="esc-line" id="a5_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Valores iniciales antes del for</div>
+<input class="esc-line" id="a5_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=0  35.0</div>
-<input class="esc-line" id="a5_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 35.0 es igual, no mayor -> maximo no cambia</div>
+<input class="esc-line" id="a5_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=1  28.5</div>
-<input class="esc-line" id="a5_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 28.5 < 35.0 -> maximo no cambia</div>
+<input class="esc-line" id="a5_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=2  41.2</div>
-<input class="esc-line" id="a5_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 41.2 > 35.0 -> maximo se actualiza</div>
+<input class="esc-line" id="a5_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=3  38.7</div>
-<input class="esc-line" id="a5_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 38.7 < 41.2 -> maximo no cambia</div>
+<input class="esc-line" id="a5_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=4  41.2</div>
-<input class="esc-line" id="a5_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Igual no es mayor estricto -> maximo no cambia</div>
+<input class="esc-line" id="a5_5" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print max</div>
-<input class="esc-line" id="a5_6" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El valor final de "maximo"</div>
+<input class="esc-line" id="a5_6" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">print hora</div>
-<input class="esc-line" id="a5_7" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; pos_max=2, entonces 2+1=3</div>
+<input class="esc-line" id="a5_7" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk5()">&#10003; Verificar</button>
@@ -431,12 +530,13 @@ pos_max = <span class="nm">0</span>
 <div class="act-num">6</div>
 <div class="act-meta">
 <div class="act-tag"><span class="chip ca">Pilas</span> push + peek + pop</div>
-<div class="act-tit">LIFO en accion — la pila de estados de la compuerta</div>
+<div class="act-tit">LIFO en accion — historial de estados de la compuerta</div>
 </div>
 <div class="act-dif d1">Facil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Traza las operaciones sobre la pila. <b>Dibuja la pila en el papel despues de cada push y pop</b>. Recordá: el tope es siempre el ultimo elemento (indice -1).</p>
+<p class="enunciado">Traza las operaciones sobre la pila. <b>Dibuja la pila en el papel despues de cada push y pop</b>. El tope siempre es el ultimo elemento (indice -1). pop() saca y DEVUELVE el tope.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Valor suelto: abierta_75 &nbsp;|&nbsp; Numero: 4 &nbsp;|&nbsp; Lista: ["x", "y"]</div>
 <div class="code"><span class="cm"># Historial de estados de la compuerta principal</span>
 historial = []
 
@@ -445,38 +545,53 @@ historial.<span class="fn">append</span>(<span class="st">"abierta_50"</span>)  
 historial.<span class="fn">append</span>(<span class="st">"cerrada"</span>)       <span class="cm"># push</span>
 historial.<span class="fn">append</span>(<span class="st">"abierta_75"</span>)   <span class="cm"># push</span>
 
-<span class="fn">print</span>(<span class="st">"Tope:"</span>, historial[-<span class="nm">1</span>])    <span class="cm"># peek</span>
+<span class="fn">print</span>(<span class="st">"Tope:"</span>, historial[-<span class="nm">1</span>])    <span class="cm"># peek — ver sin sacar</span>
 <span class="fn">print</span>(<span class="st">"Largo:"</span>, <span class="fn">len</span>(historial))
 
-ultimo = historial.<span class="fn">pop</span>()         <span class="cm"># pop</span>
-<span class="fn">print</span>(<span class="st">"Desapilo:"</span>, ultimo)
+ultimo = historial.<span class="fn">pop</span>()         <span class="cm"># pop — saca y devuelve el tope</span>
+<span class="fn">print</span>(<span class="st">"Desapile:"</span>, ultimo)
 <span class="fn">print</span>(<span class="st">"Nuevo tope:"</span>, historial[-<span class="nm">1</span>])
 
-historial.<span class="fn">pop</span>()
-historial.<span class="fn">pop</span>()
+historial.<span class="fn">pop</span>()    <span class="cm"># pop 2</span>
+historial.<span class="fn">pop</span>()    <span class="cm"># pop 3</span>
 <span class="fn">print</span>(<span class="st">"Pila final:"</span>, historial)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">Tope:</div>
-<input class="esc-line" id="a6_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El ultimo elemento apilado (historial[-1])</div>
+<input class="esc-line" id="a6_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Largo:</div>
-<input class="esc-line" id="a6_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Cuantos elementos tiene la pila</div>
+<input class="esc-line" id="a6_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">Desapilo:</div>
-<input class="esc-line" id="a6_2" placeholder="?">
+<div class="esc-step">Desapile:</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; Lo que pop() saco — el que estaba en el tope</div>
+<input class="esc-line" id="a6_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Nuevo tope:</div>
-<input class="esc-line" id="a6_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El nuevo ultimo despues del pop</div>
+<input class="esc-line" id="a6_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Pila final:</div>
-<input class="esc-line" id="a6_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Despues de 3 pops en total — que queda?</div>
+<input class="esc-line" id="a6_4" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk6()">&#10003; Verificar</button>
@@ -493,13 +608,14 @@ historial.<span class="fn">pop</span>()
 <div class="act-dif d2">Medio</div>
 </div>
 <div class="act-body">
-<p class="enunciado">El programa vacia la pila con un while. <b>Anota en que orden salen los elementos</b> y determina el valor final de suma.</p>
+<p class="enunciado">El programa vacia la pila con un while. <b>Anota en que orden salen los elementos</b>: el ultimo en entrar es el primero en salir (LIFO). Tambien determina el valor de suma al final.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Escribe el texto exacto del print(). Ej: Procesando: 15</div>
 <div class="code">registros = []
-registros.<span class="fn">append</span>(<span class="nm">10</span>)
+registros.<span class="fn">append</span>(<span class="nm">10</span>)   <span class="cm"># 1ro en entrar</span>
 registros.<span class="fn">append</span>(<span class="nm">25</span>)
 registros.<span class="fn">append</span>(<span class="nm">8</span>)
 registros.<span class="fn">append</span>(<span class="nm">40</span>)
-registros.<span class="fn">append</span>(<span class="nm">15</span>)
+registros.<span class="fn">append</span>(<span class="nm">15</span>)   <span class="cm"># ultimo en entrar = tope</span>
 
 suma = <span class="nm">0</span>
 <span class="kw">while</span> registros:          <span class="cm"># True mientras no este vacia</span>
@@ -510,35 +626,53 @@ suma = <span class="nm">0</span>
 <span class="fn">print</span>(<span class="st">f"Total: {suma}"</span>)
 <span class="fn">print</span>(<span class="st">f"Pila: {registros}"</span>)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">1ra iter.</div>
-<input class="esc-line" id="a7_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El ultimo en entrar sale primero</div>
+<input class="esc-line" id="a7_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">2da iter.</div>
-<input class="esc-line" id="a7_1" placeholder="?">
+<div class="esc-col">
+<input class="esc-line" id="a7_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">3ra iter.</div>
-<input class="esc-line" id="a7_2" placeholder="?">
+<div class="esc-col">
+<input class="esc-line" id="a7_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">4ta iter.</div>
-<input class="esc-line" id="a7_3" placeholder="?">
+<div class="esc-col">
+<input class="esc-line" id="a7_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">5ta iter.</div>
-<input class="esc-line" id="a7_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El primero en entrar sale ultimo</div>
+<input class="esc-line" id="a7_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Total:</div>
-<input class="esc-line" id="a7_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 10+25+8+40+15 = ?</div>
+<input class="esc-line" id="a7_5" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Pila:</div>
-<input class="esc-line" id="a7_6" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; La pila queda vacia — escribi []</div>
+<input class="esc-line" id="a7_6" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk7()">&#10003; Verificar</button>
@@ -555,40 +689,43 @@ suma = <span class="nm">0</span>
 <div class="act-dif d3">Dificil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Este codigo <b>tiene un error logico</b>. El programador queria deshacer el ultimo cambio de estado, pero el resultado no es el esperado. Trazalo, encuentra el error y escribe la correccion.</p>
+<p class="enunciado">Este codigo <b>tiene un error logico</b>. El programador queria deshacer el ultimo cambio de estado (volver a "abierta_50"), pero el resultado no es el esperado. Trazalo en el papel, encuentra el error y escribe la correccion en el campo de abajo.</p>
 <div class="code">estado_actual = <span class="st">"cerrada"</span>
 historial = []
 
-<span class="cm"># Operacion 1: abrir al 50%</span>
+<span class="cm"># Operacion 1</span>
 estado_actual = <span class="st">"abierta_50"</span>
-historial.<span class="fn">append</span>(estado_actual)
+historial.<span class="fn">append</span>(estado_actual)   <span class="cm"># apila "abierta_50"</span>
 
-<span class="cm"># Operacion 2: abrir al 100%</span>
+<span class="cm"># Operacion 2</span>
 estado_actual = <span class="st">"abierta_100"</span>
-historial.<span class="fn">append</span>(estado_actual)
+historial.<span class="fn">append</span>(estado_actual)   <span class="cm"># apila "abierta_100"</span>
 
-<span class="cm"># Quiero deshacer la ultima operacion</span>
+<span class="cm"># Intento deshacer la operacion 2</span>
 estado_actual = historial.<span class="fn">pop</span>()
 <span class="fn">print</span>(<span class="st">f"Estado restaurado: {estado_actual}"</span>)
 <span class="cm"># Esperaba: "abierta_50". Que obtengo realmente?</span></div>
 <div class="escritorio">
-<div class="esc-lbl">Analiza el error</div>
-<p style="font-size:14px;margin-bottom:6px;"><b>Que imprime realmente? Cual es el error? Como se corrige?</b></p>
-<textarea class="resp-area" rows="5" placeholder="El programa imprime...&#10;El error es...&#10;Para corregirlo..."></textarea>
-<br><button class="reveal-btn" onclick="revelar('sol_a8')">Ver solucion</button>
-<div class="solucion" id="sol_a8">Estado restaurado: abierta_100
+<div class="esc-lbl">Analizá el error en el papel, luego escribi tu respuesta</div>
+<p style="font-size:13px;color:var(--muted);margin-bottom:6px;">Que imprime? Cual es el error? Como se corrige?</p>
+<textarea class="resp-area" rows="5" placeholder="El programa imprime: ...&#10;El error es que ...&#10;Para corregirlo hay que ..."></textarea>
+<br><button class="reveal-btn" onclick="revelar('sol_a8')">&#128065; Ver solucion</button>
+<div class="solucion" id="sol_a8">Imprime: Estado restaurado: abierta_100
 
-ERROR: se apila el estado DESPUES de haberlo cambiado.
-El historial guarda [abierta_50, abierta_100].
-pop() devuelve el tope = abierta_100 — que es justo
-el estado que queriamos deshacer, no el anterior.
+ERROR: el historial guarda el estado DESPUES de cambiarlo.
+  historial = ["abierta_50", "abierta_100"]
+  pop() devuelve "abierta_100" — que es el estado que
+  queremos deshacer, no el anterior.
 
-CORRECCION: apilar ANTES de cambiar el estado:
-    historial.append(estado_actual)  # guardar cerrada
-    estado_actual = "abierta_50"     # despues cambiar
-    historial.append(estado_actual)  # guardar abierta_50
-    estado_actual = "abierta_100"
-    estado_actual = historial.pop()  # recupera abierta_50 OK</div>
+CORRECCION: apilar ANTES de cambiar:
+
+  historial.append(estado_actual)  # guarda "cerrada"
+  estado_actual = "abierta_50"
+
+  historial.append(estado_actual)  # guarda "abierta_50"
+  estado_actual = "abierta_100"
+
+  # Ahora al hacer pop() recuperamos "abierta_50" OK</div>
 </div>
 </div></div>
 <div class="act">
@@ -601,29 +738,36 @@ CORRECCION: apilar ANTES de cambiar el estado:
 <div class="act-dif d2">Medio</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Una aplicacion clasica de la pila es <b>invertir el orden de una secuencia</b>. Traza los dos bucles y determina la salida final.</p>
+<p class="enunciado">Una aplicacion clasica de la pila es <b>invertir el orden de una secuencia</b>. Traza los dos bucles y determina la salida. Acordate que la lista "secuencia" original <b>no se modifica</b> en ningun momento.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Escribi la lista completa. Ej: [5, 4, 3, 2, 1]</div>
 <div class="code">secuencia = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>]
 pila = []
 
-<span class="kw">for</span> elem <span class="kw">in</span> secuencia:
+<span class="kw">for</span> elem <span class="kw">in</span> secuencia:   <span class="cm"># apila 1, 2, 3, 4, 5</span>
     pila.<span class="fn">append</span>(elem)
 
 resultado = []
-<span class="kw">while</span> pila:
+<span class="kw">while</span> pila:              <span class="cm"># desapila — sale 5, 4, 3, 2, 1</span>
     resultado.<span class="fn">append</span>(pila.<span class="fn">pop</span>())
 
 <span class="fn">print</span>(<span class="st">"Original :"</span>, secuencia)
 <span class="fn">print</span>(<span class="st">"Invertida:"</span>, resultado)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">Original :</div>
-<input class="esc-line" id="a9_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; La lista original no se toco</div>
+<input class="esc-line" id="a9_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Invertida:</div>
-<input class="esc-line" id="a9_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; LIFO: el 5 (ultimo en apilar) sale primero</div>
+<input class="esc-line" id="a9_1" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk9()">&#10003; Verificar</button>
@@ -638,12 +782,13 @@ resultado = []
 <div class="act-num">10</div>
 <div class="act-meta">
 <div class="act-tag"><span class="chip cb">Colas</span> enqueue + dequeue</div>
-<div class="act-tit">FIFO en accion — la cola de alertas de la represa</div>
+<div class="act-tit">FIFO en accion — cola de alertas de la represa</div>
 </div>
 <div class="act-dif d1">Facil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Traza las operaciones sobre la cola. <b>A diferencia de la pila, el frente es el indice 0.</b> pop(0) saca el primero, no el ultimo.</p>
+<p class="enunciado">Traza las operaciones sobre la cola. <b>A diferencia de la pila, el frente es siempre el indice 0.</b> pop(0) saca el primero — no el ultimo.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Valor suelto: nivel_alto &nbsp;|&nbsp; Lista completa: ["x", "y", "z"]</div>
 <div class="code"><span class="cm"># Cola de alertas — se atienden en orden de llegada</span>
 alertas = []
 
@@ -651,37 +796,52 @@ alertas.<span class="fn">append</span>(<span class="st">"nivel_alto"</span>)    
 alertas.<span class="fn">append</span>(<span class="st">"caudal_excesivo"</span>) <span class="cm"># enqueue</span>
 alertas.<span class="fn">append</span>(<span class="st">"sensor_falla"</span>)    <span class="cm"># enqueue</span>
 
-<span class="fn">print</span>(<span class="st">"Frente:"</span>, alertas[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="st">"Frente:"</span>, alertas[<span class="nm">0</span>])       <span class="cm"># ver el primero</span>
 <span class="fn">print</span>(<span class="st">"Cola:"</span>, alertas)
 
-primera = alertas.<span class="fn">pop</span>(<span class="nm">0</span>)          <span class="cm"># dequeue</span>
+primera = alertas.<span class="fn">pop</span>(<span class="nm">0</span>)          <span class="cm"># dequeue — saca el primero</span>
 <span class="fn">print</span>(<span class="st">"Atendiendo:"</span>, primera)
 <span class="fn">print</span>(<span class="st">"Nuevo frente:"</span>, alertas[<span class="nm">0</span>])
 
 alertas.<span class="fn">pop</span>(<span class="nm">0</span>)
 <span class="fn">print</span>(<span class="st">"Restante:"</span>, alertas)</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">Frente:</div>
-<input class="esc-line" id="a10_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; alertas[0] = el primero en llegar</div>
+<input class="esc-line" id="a10_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Cola:</div>
-<input class="esc-line" id="a10_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; La cola completa con los 3 elementos</div>
+<input class="esc-line" id="a10_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Atendiendo:</div>
-<input class="esc-line" id="a10_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; pop(0) saco el primero</div>
+<input class="esc-line" id="a10_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Nuevo frente:</div>
-<input class="esc-line" id="a10_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Ahora el primero es el que era segundo</div>
+<input class="esc-line" id="a10_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Restante:</div>
-<input class="esc-line" id="a10_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Despues de 2 dequeues — que queda?</div>
+<input class="esc-line" id="a10_4" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk10()">&#10003; Verificar</button>
@@ -693,35 +853,40 @@ alertas.<span class="fn">pop</span>(<span class="nm">0</span>)
 <div class="act-num">11</div>
 <div class="act-meta">
 <div class="act-tag"><span class="chip ca">Pilas</span><span class="chip cb">Colas</span> LIFO vs FIFO — mismo input, salida diferente</div>
-<div class="act-tit">El mismo codigo, estructura diferente — notas la diferencia?</div>
+<div class="act-tit">El mismo codigo, estructura diferente</div>
 </div>
 <div class="act-dif d2">Medio</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Dos estructuras reciben los mismos datos. <b>Traza ambas y compara la salida.</b> La diferencia es todo lo que necesitas saber sobre LIFO vs FIFO.</p>
+<p class="enunciado">Dos estructuras reciben los mismos datos en el mismo orden. <b>Traza ambas y compara la salida.</b> Pila: pop() sin argumento. Cola: pop(0).</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Dos letras separadas por espacio. Ej: D C</div>
 <div class="code">datos = [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]
 
-<span class="cm"># Estructura 1: PILA</span>
+<span class="cm"># Estructura 1: PILA (LIFO)</span>
 pila = []
 <span class="kw">for</span> d <span class="kw">in</span> datos: pila.<span class="fn">append</span>(d)
-
 <span class="fn">print</span>(<span class="st">"Pila sale:"</span>, pila.<span class="fn">pop</span>(), pila.<span class="fn">pop</span>())
 
-<span class="cm"># Estructura 2: COLA</span>
+<span class="cm"># Estructura 2: COLA (FIFO)</span>
 cola = []
 <span class="kw">for</span> d <span class="kw">in</span> datos: cola.<span class="fn">append</span>(d)
-
 <span class="fn">print</span>(<span class="st">"Cola sale:"</span>, cola.<span class="fn">pop</span>(<span class="nm">0</span>), cola.<span class="fn">pop</span>(<span class="nm">0</span>))</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">Pila sale:</div>
-<input class="esc-line" id="a11_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; pop() saca el tope — los ultimos en entrar</div>
+<input class="esc-line" id="a11_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Cola sale:</div>
-<input class="esc-line" id="a11_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; pop(0) saca el frente — los primeros en entrar</div>
+<input class="esc-line" id="a11_1" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk11()">&#10003; Verificar</button>
@@ -738,7 +903,8 @@ cola = []
 <div class="act-dif d3">Dificil</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Las alertas criticas se insertan al frente de la cola con insert(0). <b>Traza cada llamada a encolar() y determina el orden final.</b></p>
+<p class="enunciado">Las alertas criticas se insertan al frente con insert(0). <b>Traza cada llamada a encolar() y anota el estado de la cola despues de cada una.</b> Los normales van al fondo, los criticos van al frente.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; El estado completo de la cola en cada paso. Ej: ["rotura_bomba", "sensor_hum"]</div>
 <div class="code">cola = []
 CRITICO = <span class="st">"CRITICO"</span>
 
@@ -748,45 +914,66 @@ CRITICO = <span class="st">"CRITICO"</span>
     <span class="kw">else</span>:
         cola.<span class="fn">append</span>(alerta)       <span class="cm"># al fondo</span>
 
-<span class="fn">encolar</span>(<span class="st">"sensor_hum"</span>, <span class="st">"normal"</span>)
-<span class="fn">encolar</span>(<span class="st">"nivel_bajo"</span>, <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"sensor_hum"</span>,   <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"nivel_bajo"</span>,  <span class="st">"normal"</span>)
 <span class="fn">encolar</span>(<span class="st">"rotura_bomba"</span>, CRITICO)
-<span class="fn">encolar</span>(<span class="st">"temp_alta"</span>, <span class="st">"normal"</span>)
-<span class="fn">encolar</span>(<span class="st">"inundacion"</span>, CRITICO)
+<span class="fn">encolar</span>(<span class="st">"temp_alta"</span>,   <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"inundacion"</span>,  CRITICO)
 
-<span class="fn">print</span>(<span class="st">"Cola final:"</span>, cola)
+<span class="fn">print</span>(<span class="st">"Cola:"</span>, cola)
 <span class="fn">print</span>(<span class="st">"Primero:"</span>, cola[<span class="nm">0</span>])
-<span class="fn">print</span>(<span class="st">"Ultimo:"</span>, cola[-<span class="nm">1</span>])</div>
+<span class="fn">print</span>(<span class="st">"Ultimo:"</span>,  cola[-<span class="nm">1</span>])</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">tras sensor_hum</div>
-<input class="esc-line" id="a12_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; normal -> append() al fondo</div>
+<input class="esc-line" id="a12_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">tras nivel_bajo</div>
-<input class="esc-line" id="a12_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; normal -> append() al fondo</div>
+<input class="esc-line" id="a12_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">tras rotura(C)</div>
-<input class="esc-line" id="a12_2" placeholder="?">
+<div class="esc-step">tras rotura (C)</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; CRITICO -> insert(0) al frente</div>
+<input class="esc-line" id="a12_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">tras temp_alta</div>
-<input class="esc-line" id="a12_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; normal -> append() al fondo</div>
+<input class="esc-line" id="a12_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
-<div class="esc-step">tras inundacion(C)</div>
-<input class="esc-line" id="a12_4" placeholder="?">
+<div class="esc-step">tras inundacion (C)</div>
+<div class="esc-col">
+<div class="esc-hint">&#8627; CRITICO -> insert(0) al frente, desplaza a rotura</div>
+<input class="esc-line" id="a12_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Primero:</div>
-<input class="esc-line" id="a12_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; cola[0] = el que esta al frente</div>
+<input class="esc-line" id="a12_5" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Ultimo:</div>
-<input class="esc-line" id="a12_6" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; cola[-1] = el ultimo en el fondo</div>
+<input class="esc-line" id="a12_6" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk12()">&#10003; Verificar</button>
@@ -797,21 +984,22 @@ CRITICO = <span class="st">"CRITICO"</span>
 <div class="act-hdr">
 <div class="act-num">13</div>
 <div class="act-meta">
-<div class="act-tag"><span class="chip cg">Lista</span><span class="chip ca">Pila</span><span class="chip cb">Cola</span> Las tres estructuras juntas</div>
-<div class="act-tit">Sistema completo — la represa en accion</div>
+<div class="act-tag"><span class="chip cg">Lista</span><span class="chip ca">Pila</span><span class="chip cb">Cola</span> Sistema completo — las tres estructuras juntas</div>
+<div class="act-tit">La represa en accion — ejercicio integrador</div>
 </div>
 <div class="act-dif d3">Jefe</div>
 </div>
 <div class="act-body">
-<p class="enunciado">Este es el codigo integrador. Combina lista, pila y cola en un mismo programa. <b>Traza el for iteracion por iteracion y determina los 4 ultimos prints.</b> Es el ejercicio mas importante de la practica.</p>
+<p class="enunciado">Este es el ejercicio integrador. Combina lista, pila y cola en un mismo programa. <b>Para cada vuelta del for: anota el estado que queda y si se genera una alerta.</b> Despues determina los 4 prints finales. Es el mas importante de la practica.</p>
+<div class="fmt-hint">&#128221; <b>Formato:</b>&nbsp; Vuelta: escribi estado=X y si hay alerta | Prints finales: el texto exacto</div>
 <div class="code">lecturas  = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span class="nm">50.5</span>, <span class="nm">46.8</span>, <span class="nm">51.0</span>]
-historial = []   <span class="cm"># pila — guarda estados anteriores</span>
-alertas   = []   <span class="cm"># cola — alertas a atender</span>
+historial = []   <span class="cm"># pila</span>
+alertas   = []   <span class="cm"># cola</span>
 LIMITE    = <span class="nm">48.0</span>
 estado    = <span class="st">"normal"</span>
 
 <span class="kw">for</span> i, nivel <span class="kw">in</span> <span class="fn">enumerate</span>(lecturas):
-    historial.<span class="fn">append</span>(estado)           <span class="cm"># push del estado actual</span>
+    historial.<span class="fn">append</span>(estado)              <span class="cm"># push del estado ACTUAL</span>
     <span class="kw">if</span> nivel > LIMITE:
         estado = <span class="st">"alarma"</span>
         alertas.<span class="fn">append</span>(<span class="st">f"hora_{i+1}:{nivel}"</span>)
@@ -823,43 +1011,70 @@ estado    = <span class="st">"normal"</span>
 <span class="fn">print</span>(<span class="st">"Primera alerta:"</span>,    alertas[<span class="nm">0</span>])
 <span class="fn">print</span>(<span class="st">"Estado en hora 2:"</span>, historial[<span class="nm">1</span>])</div>
 <div class="escritorio">
-<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-lbl">Traz&aacute; en el papel y complet&aacute; la salida</div>
 <div class="esc-grid">
 <div class="esc-row">
 <div class="esc-step">i=0  42.3</div>
-<input class="esc-line" id="a13_0" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 42.3 < 48 -> estado=normal, sin alerta</div>
+<input class="esc-line" id="a13_0" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=1  45.1</div>
-<input class="esc-line" id="a13_1" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 45.1 < 48 -> estado=normal, sin alerta</div>
+<input class="esc-line" id="a13_1" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=2  50.5</div>
-<input class="esc-line" id="a13_2" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 50.5 > 48 -> estado=alarma, enqueue hora_3:50.5</div>
+<input class="esc-line" id="a13_2" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=3  46.8</div>
-<input class="esc-line" id="a13_3" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 46.8 < 48 -> estado=normal, sin alerta</div>
+<input class="esc-line" id="a13_3" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">i=4  51.0</div>
-<input class="esc-line" id="a13_4" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; 51.0 > 48 -> estado=alarma, enqueue hora_5:51.0</div>
+<input class="esc-line" id="a13_4" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Estado final:</div>
-<input class="esc-line" id="a13_5" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; El estado al terminar el ultimo ciclo</div>
+<input class="esc-line" id="a13_5" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Alertas:</div>
-<input class="esc-line" id="a13_6" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; Cuantos elementos hay en la cola</div>
+<input class="esc-line" id="a13_6" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Primera alerta:</div>
-<input class="esc-line" id="a13_7" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; alertas[0] = el primero encolado</div>
+<input class="esc-line" id="a13_7" placeholder="">
+</div>
 </div>
 <div class="esc-row">
 <div class="esc-step">Estado en hora 2:</div>
-<input class="esc-line" id="a13_8" placeholder="?">
+<div class="esc-col">
+<div class="esc-hint">&#8627; historial[1] = lo que se apiló en i=1</div>
+<input class="esc-line" id="a13_8" placeholder="">
+</div>
 </div>
 </div>
 <button class="check-btn" onclick="chk13()">&#10003; Verificar</button>
@@ -883,14 +1098,13 @@ window.addEventListener('scroll',function(){
     if(el&&el.getBoundingClientRect().top<=110){
       document.querySelectorAll('.nb').forEach(function(b){
         b.classList.toggle('on',b.getAttribute('data-sec')===SECS[j]);
-      });
-      break;
+      });break;
     }
   }
 });
 function revelar(id){document.getElementById(id).classList.toggle('show');}
 function fb(id,ok,msg){var el=document.getElementById(id);el.className='esc-fb show '+(ok?'fb-ok':'fb-mal');el.textContent=msg;}
-function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[\[\]]/g,'');}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[\[\]'"]/g,'');}
 function chk1(){
   var ans=[];
   ans.push(document.getElementById('a1_0').value);
@@ -912,10 +1126,9 @@ function chk1(){
   ok.push('7');
   var errors=[];
   ok.forEach(function(v,i){
-    if(norm(ans[i])!==norm(v))
-      errors.push("Casilla "+(i+1)+": "+v);
+    if(norm(ans[i])!==norm(v)) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a1',true,'Correcto. Slicing [2:5] incluye los indices 2, 3 y 4 (el 5 no entra). [-1] es siempre el ultimo, [-2] el penultimo.');
+  if(errors.length===0) fb('fb_a1',true,'Correcto. Slicing [2:5] incluye indices 2, 3 y 4 — el 5 queda afuera. [-1] es siempre el ultimo, [-2] el penultimo.');
   else fb('fb_a1',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk2(){
@@ -933,8 +1146,7 @@ function chk2(){
   ok.push('4');
   var errors=[];
   ok.forEach(function(v,i){
-    if(norm(ans[i])!==norm(v))
-      errors.push("Casilla "+(i+1)+": "+v);
+    if(norm(ans[i])!==norm(v)) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
   if(errors.length===0) fb('fb_a2',true,'Correcto. append() agrega al final. pop() sin argumento saca y devuelve el ultimo. insert(0, x) inserta al principio desplazando todo.');
   else fb('fb_a2',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
@@ -952,10 +1164,9 @@ function chk3(){
   ok.push('[42.3, 44.8, 45.1, 47.2, 48.5]');
   var errors=[];
   ok.forEach(function(v,i){
-    if(norm(ans[i])!==norm(v))
-      errors.push("Casilla "+(i+1)+": "+v);
+    if(norm(ans[i])!==norm(v)) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a3',true,'Correcto. sorted() crea una NUEVA lista ordenada, la original no cambia (B = igual que al inicio). sort() modifica la lista en su lugar (C = descendente). copia no cambia porque sort() no la toca (D = igual que A).');
+  if(errors.length===0) fb('fb_a3',true,'Correcto. sorted() crea NUEVA lista, la original no cambia (B = igual que al inicio). sort() modifica in-place (C = descendente). copia no cambia porque sort() solo actua sobre lecturas (D = igual que A).');
   else fb('fb_a3',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk4(){
@@ -967,10 +1178,10 @@ function chk4(){
   ans.push(document.getElementById('a4_4').value);
   ans.push(document.getElementById('a4_5').value);
   var ok=[];
-  ok.push('(nada — 42.3 no supera 48)');
+  ok.push('(nada)');
   ok.push('Alarma en hora 2: 50.1 m');
-  ok.push('(nada — 45.8 no supera 48)');
-  ok.push('(nada — 47.5 no supera 48)');
+  ok.push('(nada)');
+  ok.push('(nada)');
   ok.push('Promedio: 46.425 m');
   ok.push('Alarmas: 1');
   var errors=[];
@@ -978,12 +1189,12 @@ function chk4(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a4',true,'Correcto. Solo 50.1 supera el limite de 48.0. enumerate() da indice i y valor nivel juntos. Promedio = (42.3+50.1+45.8+47.5)/4 = 185.7/4 = 46.425.');
+  if(errors.length===0) fb('fb_a4',true,'Correcto. Solo 50.1 supera 48.0. enumerate() entrega (i, valor) en cada vuelta. Promedio = 185.7 / 4 = 46.425. Alarmas: 1.');
   else fb('fb_a4',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk5(){
@@ -998,11 +1209,11 @@ function chk5(){
   ans.push(document.getElementById('a5_7').value);
   var ok=[];
   ok.push('maximo=35.0  pos_max=0');
-  ok.push('35.0 > 35.0? NO — maximo=35.0');
-  ok.push('28.5 > 35.0? NO — maximo=35.0');
-  ok.push('41.2 > 35.0? SI — maximo=41.2  pos_max=2');
-  ok.push('38.7 > 41.2? NO — maximo=41.2');
-  ok.push('41.2 > 41.2? NO — maximo=41.2  (igual, no mayor)');
+  ok.push('NO (35.0 > 35.0 es falso)');
+  ok.push('NO (28.5 > 35.0 es falso)');
+  ok.push('SI -> maximo=41.2  pos_max=2');
+  ok.push('NO (38.7 > 41.2 es falso)');
+  ok.push('NO (41.2 > 41.2 es falso)');
   ok.push('Caudal maximo: 41.2 m3/h');
   ok.push('Ocurrio en hora: 3');
   var errors=[];
@@ -1010,12 +1221,12 @@ function chk5(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a5',true,'Correcto. Maximo: 41.2 en posicion 2 (hora 3). El segundo 41.2 (i=4) NO actualiza porque la condicion es > estrictamente, no >=. Esto es intencional: en caso de empate se queda con el primero.');
+  if(errors.length===0) fb('fb_a5',true,'Correcto. Maximo: 41.2 m3/h en hora 3. El segundo 41.2 (i=4) NO actualiza porque > es estrictamente mayor. Esto es intencional: en empate se queda con la primera ocurrencia.');
   else fb('fb_a5',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk6(){
@@ -1028,7 +1239,7 @@ function chk6(){
   var ok=[];
   ok.push('Tope: abierta_75');
   ok.push('Largo: 4');
-  ok.push('Desapilo: abierta_75');
+  ok.push('Desapile: abierta_75');
   ok.push('Nuevo tope: cerrada');
   ok.push('[\'abierta_25\']');
   var errors=[];
@@ -1036,12 +1247,12 @@ function chk6(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a6',true,'Correcto. La pila tiene 4 elementos al hacer el peek. pop() saca y devuelve el tope (abierta_75). Despues de 3 pops en total queda solo ["abierta_25"].');
+  if(errors.length===0) fb('fb_a6',true,'Correcto. Tope = historial[-1] = abierta_75. pop() saca y devuelve el tope. Despues de 3 pops en total queda solo ["abierta_25"].');
   else fb('fb_a6',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk7(){
@@ -1066,12 +1277,12 @@ function chk7(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a7',true,'Correcto. LIFO: el ultimo en entrar es el primero en salir. Entraron en orden 10,25,8,40,15 — salen en orden 15,40,8,25,10. Total = 10+25+8+40+15 = 98. La pila queda vacia.');
+  if(errors.length===0) fb('fb_a7',true,'Correcto. LIFO: el ultimo en entrar (15) es el primero en salir. Salen en orden 15, 40, 8, 25, 10. Total = 98. La pila queda [].');
   else fb('fb_a7',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 
@@ -1087,12 +1298,12 @@ function chk9(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a9',true,'Correcto. Original: [1,2,3,4,5] sin cambios. Invertida: [5,4,3,2,1]. LIFO: el 1 entro primero y quedo en el fondo — sale ultimo. El 5 entro ultimo y quedo en el tope — sale primero.');
+  if(errors.length===0) fb('fb_a9',true,'Correcto. Original: [1,2,3,4,5] sin cambios. Invertida: [5,4,3,2,1]. El 1 entro primero, quedo en el fondo, sale ultimo. El 5 entro ultimo, quedo en el tope, sale primero.');
   else fb('fb_a9',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk10(){
@@ -1113,12 +1324,12 @@ function chk10(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a10',true,'Correcto. FIFO: el primero en llegar es el primero en ser atendido. pop(0) siempre saca el frente. Despues de 2 dequeues solo queda sensor_falla.');
+  if(errors.length===0) fb('fb_a10',true,'Correcto. FIFO: el primero en llegar (nivel_alto) es el primero en atenderse. pop(0) saca siempre el frente. Despues de 2 dequeues queda ["sensor_falla"].');
   else fb('fb_a10',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk11(){
@@ -1133,12 +1344,12 @@ function chk11(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a11',true,'Correcto. Pila LIFO: pop() saca el tope — salen D y C (los ultimos en entrar). Cola FIFO: pop(0) saca el frente — salen A y B (los primeros en entrar).');
+  if(errors.length===0) fb('fb_a11',true,'Correcto. Pila LIFO: pop() saca D y C (los ultimos). Cola FIFO: pop(0) saca A y B (los primeros). Mismo input, orden de salida completamente opuesto.');
   else fb('fb_a11',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk12(){
@@ -1163,12 +1374,12 @@ function chk12(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a12',true,'Correcto. Cada critico entra al frente con insert(0), desplazando a todos. inundacion es el ultimo critico y queda en [0]. rotura_bomba queda en [1]. Los normales conservan su orden de llegada al fondo.');
+  if(errors.length===0) fb('fb_a12',true,'Correcto. Cola final: [inundacion, rotura_bomba, sensor_hum, nivel_bajo, temp_alta]. Cada critico entra al frente con insert(0). inundacion es el ultimo critico y desplaza a rotura al indice 1.');
   else fb('fb_a12',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function chk13(){
@@ -1183,11 +1394,11 @@ function chk13(){
   ans.push(document.getElementById('a13_7').value);
   ans.push(document.getElementById('a13_8').value);
   var ok=[];
-  ok.push('estado=normal  sin alerta');
-  ok.push('estado=normal  sin alerta');
-  ok.push('estado=alarma  alerta: hora_3:50.5');
-  ok.push('estado=normal  sin alerta');
-  ok.push('estado=alarma  alerta: hora_5:51.0');
+  ok.push('(nada)');
+  ok.push('(nada)');
+  ok.push('alerta hora_3:50.5');
+  ok.push('(nada)');
+  ok.push('alerta hora_5:51.0');
   ok.push('Estado final: alarma');
   ok.push('Alertas: 2');
   ok.push('Primera alerta: hora_3:50.5');
@@ -1197,12 +1408,12 @@ function chk13(){
     var av=norm(ans[i]);var ov=norm(v);
     var match=av===ov;
     if(!match){
-      var parts=ov.split(" ");
-      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+      var parts=ov.split(" ").filter(function(p){return p.length>2;});
+      if(parts.length>0) match=parts.every(function(p){return av.indexOf(p)!==-1;});
     }
-    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+    if(!match) errors.push("Casilla "+(i+1)+": esperaba -> "+v);
   });
-  if(errors.length===0) fb('fb_a13',true,'Correcto. Sistema integrado completo.\nEstado final = alarma (51.0 > 48 en la ultima iteracion).\nAlertas en cola: 2 (hora_3:50.5 y hora_5:51.0).\nPrimera alerta: hora_3:50.5 (fue encolada antes).\nhistorial[1] = estado guardado en i=1 = "normal" (45.1 no supera 48).');
+  if(errors.length===0) fb('fb_a13',true,'Correcto. Sistema integrado completo.\nEstado final = alarma (51.0 > 48 fue el ultimo ciclo).\nAlertas en cola: 2 (hora_3:50.5 y hora_5:51.0).\nPrimera alerta: hora_3:50.5 (fue encolada antes que hora_5).\nhistorial[1] = lo que se apiló en i=1 = estado que habia en ese momento = "normal".');
   else fb('fb_a13',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
 }
 function toggleTheme(){
