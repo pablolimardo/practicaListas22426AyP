@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practica de Escritorio · Algoritmos y Programacion · 4° 1°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f2f6f3;--bg2:#e6ede8;--card:#fff;--gr:#166534;--gr2:#14532d;--gr3:#dcfce7;--gr4:#f0fdf4;--dk:#0f2318;--muted:#5a7a62;--border:#c6dbc9;--dim:#dde8df;--txt:#0f2318;--am:#b45309;--am2:#78350f;--am3:#fef3c7;--am4:#fffbeb;--bl:#1d4ed8;--bl2:#1e40af;--bl3:#dbeafe;--bl4:#eff6ff;--re:#b91c1c;--re3:#fee2e2;--mono:"IBM Plex Mono",monospace;--sans:"Plus Jakarta Sans",sans-serif;}
+[data-theme="dark"]{--bg:#0a140d;--bg2:#0f1c12;--card:#0c1810;--gr:#22d3a0;--gr2:#16a87e;--gr3:#062414;--gr4:#041008;--dk:#e8f5ec;--muted:#4a6450;--border:#1a3020;--dim:#152418;--txt:#d0e8d4;--am:#f0a030;--am2:#d4820a;--am3:#2a1a06;--am4:#1c1208;--bl:#60a5fa;--bl2:#3b82f6;--bl3:#1e3a5f;--bl4:#0f1f40;--re:#fca5a5;--re3:#1f0a0a;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);font-size:16px;line-height:1.7;overflow-x:hidden;}
+.topbar{position:sticky;top:0;z-index:300;background:var(--card);border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:8px 16px;gap:8px;}
+.tb-brand{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-brand b{color:var(--dk);}
+.tb-acts{display:flex;gap:6px;flex-shrink:0;}
+.tbtn{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:20px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tbtn:hover{border-color:var(--gr);color:var(--gr);}
+.hero{background:var(--dk);padding:44px 16px 36px;}
+.hero-in{max-width:960px;margin:0 auto;}
+.hero-eye{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.eye-dot{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:pulse 2s ease infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(22px,5vw,42px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:10px;}
+.h-gr{color:#86efac;}
+.hero-desc{color:rgba(255,255,255,.5);font-size:14px;max-width:560px;margin-bottom:20px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);}
+.tag-gr{border-color:rgba(134,239,172,.35);color:rgba(134,239,172,.85);}
+.tag-am{border-color:rgba(251,191,36,.3);color:rgba(251,191,36,.8);}
+nav{background:var(--card);border-bottom:2px solid var(--border);position:sticky;top:45px;z-index:90;}
+.nav-in{max-width:960px;margin:0 auto;display:flex;overflow-x:auto;padding:0 12px;}
+.nav-in::-webkit-scrollbar{height:0;}
+.nb{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 11px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.nb:hover,.nb.on{color:var(--gr);border-bottom-color:var(--gr);}
+main{max-width:960px;margin:0 auto;padding:30px 16px 80px;}
+section{margin-bottom:64px;}
+.s-eye{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gr);margin-bottom:8px;}
+.s-h2{font-size:clamp(18px,3vw,26px);font-weight:800;color:var(--dk);margin-bottom:6px;}
+.div{height:2px;background:linear-gradient(90deg,var(--gr),transparent);border-radius:2px;margin-bottom:22px;}
+.hora-hdr{border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.hh1{background:var(--gr);}
+.hh2{background:var(--am2);}
+.hh3{background:#1e3a5f;}
+.hora-ico{font-size:24px;}
+.hora-tit{font-size:18px;font-weight:800;color:#fff;}
+.hora-sub{font-size:13px;color:rgba(255,255,255,.65);font-family:var(--mono);}
+.act{background:var(--card);border:1.5px solid var(--border);border-radius:14px;margin-bottom:20px;overflow:hidden;}
+.act-hdr{display:grid;grid-template-columns:56px 1fr auto;align-items:center;border-bottom:1.5px solid var(--border);}
+.act-num{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:22px;font-weight:800;color:var(--gr);height:60px;}
+.act-meta{padding:12px 8px;}
+.act-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.act-tit{font-size:14px;font-weight:700;color:var(--dk);}
+.act-dif{font-family:var(--mono);font-size:10px;padding:3px 11px;border-radius:10px;margin-right:14px;white-space:nowrap;}
+.d1{background:var(--gr3);color:var(--gr2);}
+.d2{background:var(--am3);color:var(--am2);}
+.d3{background:var(--re3);color:var(--re);}
+.act-body{padding:18px 20px;}
+.enunciado{font-size:14px;color:var(--txt);margin-bottom:12px;line-height:1.7;}
+.enunciado b{color:var(--gr2);}
+.code{background:#f0f4f1;color:#1a2e22;border-radius:8px;padding:13px 15px;font-family:var(--mono);font-size:13px;margin:10px 0;line-height:1.95;white-space:pre;overflow-x:auto;border:1.5px solid var(--border);}
+.cm{color:#5a8a68;font-style:italic;}
+.kw{color:#14532d;font-weight:700;}
+.st{color:#a14f00;}
+.nm{color:#1d4ed8;}
+.fn{color:#6d28d9;}
+.escritorio{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:15px 17px;margin-top:12px;}
+.esc-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-bottom:12px;font-weight:700;}
+.esc-grid{display:grid;gap:9px;}
+.esc-row{display:flex;align-items:center;gap:8px;}
+.esc-step{font-family:var(--mono);font-size:11px;background:var(--gr);color:#fff;border-radius:6px;padding:5px 9px;min-width:100px;text-align:center;font-weight:700;flex-shrink:0;}
+.esc-line{flex:1;border:none;border-bottom:2px solid var(--border);background:transparent;font-family:var(--mono);font-size:13px;color:var(--txt);padding:4px 6px;outline:none;}
+.esc-line:focus{border-bottom-color:var(--gr);}
+.check-btn{background:var(--gr);color:#fff;border:none;font-family:var(--sans);font-size:13px;font-weight:700;padding:8px 18px;border-radius:7px;cursor:pointer;margin-top:10px;transition:background .2s;}
+.check-btn:hover{background:var(--gr2);}
+.esc-fb{display:none;margin-top:9px;padding:10px 13px;border-radius:7px;font-size:13px;line-height:1.6;white-space:pre-wrap;}
+.esc-fb.show{display:block;}
+.fb-ok{background:var(--gr4);color:var(--gr2);border:1.5px solid var(--gr3);}
+.fb-mal{background:var(--re3);color:var(--re);border:1.5px solid #fca5a5;}
+.resp-area{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:7px;font-family:var(--mono);font-size:12px;padding:9px 12px;color:var(--txt);resize:vertical;min-height:72px;outline:none;margin-top:8px;line-height:1.8;}
+.resp-area:focus{border-color:var(--gr);}
+.reveal-btn{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-family:var(--sans);font-size:12px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;margin-top:6px;transition:all .2s;}
+.reveal-btn:hover{border-color:var(--gr);color:var(--gr);}
+.solucion{display:none;margin-top:8px;background:var(--gr4);border:1.5px solid var(--gr3);border-radius:7px;padding:11px 14px;font-family:var(--mono);font-size:12px;color:var(--gr2);white-space:pre-wrap;line-height:1.8;}
+.solucion.show{display:block;}
+.chip{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:9px;font-weight:700;margin-right:3px;}
+.cg{background:var(--gr3);color:var(--gr2);}
+.ca{background:var(--am3);color:var(--am2);}
+.cb{background:var(--bl3);color:var(--bl2);}
+.nota{background:var(--am4);border-left:4px solid var(--am);border-radius:0 7px 7px 0;padding:10px 14px;margin:10px 0;font-size:13px;}
+.nota b{color:var(--am2);}
+.tip{background:var(--gr4);border-left:4px solid var(--gr2);border-radius:0 7px 7px 0;padding:9px 13px;margin:9px 0;font-size:13px;color:var(--gr2);}
+footer{text-align:center;padding:24px;border-top:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;background:var(--bg2);}
+footer b{color:var(--dk);}
+@media(max-width:640px){h1{font-size:22px;}main{padding:20px 13px 60px;}.act-num{font-size:18px;height:52px;}.code{font-size:11px;}nav{top:44px;}.nb{font-size:9px;padding:9px 8px;}}
+@media(min-width:641px){.hero{padding:48px 24px 38px;}main{padding:32px 24px 90px;}}
+@media print{@page{margin:1.5cm 1.2cm;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{background:#fff!important;color:#000!important;font-size:9.5pt;}
+.topbar,nav,.tbtn,.check-btn,.reveal-btn{display:none!important;}
+.hero{background:#0f2318!important;padding:10pt 0 8pt!important;}
+h1{color:#fff!important;font-size:16pt;}.h-gr{color:#fff!important;}
+.hero-desc,.hero-eye,.hero-tags{display:none!important;}
+.act{border:1pt solid #ccc!important;background:#fff!important;break-inside:avoid;margin-bottom:8pt;}
+.act-hdr{border-bottom:1pt solid #ccc!important;}.act-num{color:#000!important;}
+.act-tit{color:#000!important;}
+.code{background:#f8f8f8!important;color:#000!important;border:1pt solid #ddd!important;border-left:2pt solid #555!important;font-size:7.5pt!important;padding:5pt!important;}
+.escritorio{background:#f8f8f8!important;border:1pt solid #ccc!important;}
+.esc-step{background:#444!important;color:#fff!important;}
+.esc-line{border-bottom:1pt solid #aaa!important;min-width:200pt;}
+.resp-area{border:1pt solid #ccc!important;min-height:50pt;}
+.solucion{display:block!important;background:#f0f8f0!important;border:1pt solid #ccc!important;}
+section{break-inside:avoid;}.hora-hdr{background:#333!important;}}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">Esc. Industrial N&deg;9 &middot; <b>Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot; 2026</b></div>
+  <div class="tb-acts">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">&#9790; Oscuro</button>
+    <button class="tbtn" onclick="window.print()">&#128424; Imprimir</button>
+  </div>
+</div>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-eye"><span class="eye-dot"></span>Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot; 3 horas c&aacute;tedra</div>
+    <h1>Pr&aacute;ctica de <span class="h-gr">Escritorio</span></h1>
+    <p class="hero-desc">Listas &middot; Pilas &middot; Colas &mdash; Traz&aacute; el c&oacute;digo l&iacute;nea por l&iacute;nea y determin&aacute; la salida antes de ejecutarlo. La prueba de escritorio es la habilidad m&aacute;s importante de un programador.</p>
+    <div class="hero-tags">
+      <span class="tag tag-gr">Listas</span><span class="tag tag-gr">Indices</span><span class="tag tag-gr">append/pop</span>
+      <span class="tag tag-gr">sort/sorted</span><span class="tag tag-gr">enumerate</span>
+      <span class="tag tag-am">Pilas LIFO</span><span class="tag tag-am">push/pop/peek</span>
+      <span class="tag" style="border-color:rgba(96,165,250,.4);color:rgba(96,165,250,.9);">Colas FIFO</span>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-in">
+    <button class="nb on" data-sec="h1" onclick="ir('h1')">Hora 1 &mdash; Listas</button>
+    <button class="nb" data-sec="h2" onclick="ir('h2')">Hora 2 &mdash; Pilas</button>
+    <button class="nb" data-sec="h3" onclick="ir('h3')">Hora 3 &mdash; Colas</button>
+  </div>
+</nav>
+<main>
+<section id="h1">
+<div class="hora-hdr hh1"><div class="hora-ico">&#128203;</div><div><div class="hora-tit">Hora 1 &mdash; Listas</div><div class="hora-sub">5 actividades &middot; Indices &middot; Metodos &middot; for &middot; Acumuladores</div></div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">1</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Listas</span> Indices y slicing</div>
+<div class="act-tit">Leer una lista con indices positivos y negativos</div>
+</div>
+<div class="act-dif d1">Facil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Dada la siguiente lista, <b>anota en el papel que imprime cada print()</b>. Recordá: los indices empiezan en 0, y los negativos cuentan desde el final.</p>
+<div class="code"><span class="cm"># Niveles de la represa (metros) — 7 dias</span>
+niveles = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span class="nm">44.8</span>, <span class="nm">47.2</span>, <span class="nm">46.0</span>, <span class="nm">48.5</span>, <span class="nm">49.1</span>]
+
+<span class="fn">print</span>(niveles[<span class="nm">0</span>])
+<span class="fn">print</span>(niveles[<span class="nm">3</span>])
+<span class="fn">print</span>(niveles[-<span class="nm">1</span>])
+<span class="fn">print</span>(niveles[-<span class="nm">2</span>])
+<span class="fn">print</span>(niveles[<span class="nm">2</span>:<span class="nm">5</span>])
+<span class="fn">print</span>(niveles[:<span class="nm">3</span>])
+<span class="fn">print</span>(niveles[<span class="nm">4</span>:])
+<span class="fn">print</span>(<span class="fn">len</span>(niveles))</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">print [0]</div>
+<input class="esc-line" id="a1_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [3]</div>
+<input class="esc-line" id="a1_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [-1]</div>
+<input class="esc-line" id="a1_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [-2]</div>
+<input class="esc-line" id="a1_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [2:5]</div>
+<input class="esc-line" id="a1_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [:3]</div>
+<input class="esc-line" id="a1_5" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [4:]</div>
+<input class="esc-line" id="a1_6" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">len</div>
+<input class="esc-line" id="a1_7" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk1()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a1"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">2</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Listas</span> append / pop / insert</div>
+<div class="act-tit">La lista cambia — traza cada modificacion</div>
+</div>
+<div class="act-dif d1">Facil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">La lista se modifica en varias lineas. <b>Dibuja en el papel el estado de la lista despues de cada operacion</b> y determina que imprime cada print().</p>
+<div class="code">alertas = [<span class="st">"nivel alto"</span>, <span class="st">"caudal"</span>, <span class="st">"sensor B"</span>]
+
+alertas.<span class="fn">append</span>(<span class="st">"temperatura"</span>)
+<span class="fn">print</span>(alertas)
+
+ultimo = alertas.<span class="fn">pop</span>()
+<span class="fn">print</span>(ultimo)
+<span class="fn">print</span>(alertas)
+
+alertas.<span class="fn">insert</span>(<span class="nm">0</span>, <span class="st">"presion"</span>)
+<span class="fn">print</span>(alertas[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="fn">len</span>(alertas))</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">print alertas</div>
+<input class="esc-line" id="a2_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print ultimo</div>
+<input class="esc-line" id="a2_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print alertas</div>
+<input class="esc-line" id="a2_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print [0]</div>
+<input class="esc-line" id="a2_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print len</div>
+<input class="esc-line" id="a2_4" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk2()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a2"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">3</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Listas</span> sort() vs sorted()</div>
+<div class="act-tit">La trampa clasica — cual modifica y cual no?</div>
+</div>
+<div class="act-dif d2">Medio</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Este es el error mas comun con listas ordenadas. <b>Presta atencion a cual lista cambia y cual queda igual</b> despues de cada operacion.</p>
+<div class="code">lecturas = [<span class="nm">48.5</span>, <span class="nm">42.3</span>, <span class="nm">47.2</span>, <span class="nm">44.8</span>, <span class="nm">45.1</span>]
+
+copia = <span class="fn">sorted</span>(lecturas)
+<span class="fn">print</span>(copia)       <span class="cm"># A</span>
+<span class="fn">print</span>(lecturas)    <span class="cm"># B</span>
+
+lecturas.<span class="fn">sort</span>(reverse=<span class="kw">True</span>)
+<span class="fn">print</span>(lecturas)    <span class="cm"># C</span>
+<span class="fn">print</span>(copia)       <span class="cm"># D</span></div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">print A (copia)</div>
+<input class="esc-line" id="a3_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print B (lecturas)</div>
+<input class="esc-line" id="a3_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print C (lecturas)</div>
+<input class="esc-line" id="a3_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print D (copia)</div>
+<input class="esc-line" id="a3_3" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk3()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a3"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">4</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Listas</span> for + enumerate + acumulador</div>
+<div class="act-tit">Traza el for completo — vuelta por vuelta</div>
+</div>
+<div class="act-dif d2">Medio</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Traza el bucle <b>iteracion por iteracion</b>. Para cada vuelta, anota el valor de i, nivel, si se imprime algo y como cambian los acumuladores.</p>
+<div class="code">niveles = [<span class="nm">42.3</span>, <span class="nm">50.1</span>, <span class="nm">45.8</span>, <span class="nm">47.5</span>]
+LIMITE = <span class="nm">48.0</span>
+total = <span class="nm">0</span>
+alarmas = <span class="nm">0</span>
+
+<span class="kw">for</span> i, nivel <span class="kw">in</span> <span class="fn">enumerate</span>(niveles):
+    total += nivel
+    <span class="kw">if</span> nivel > LIMITE:
+        alarmas += <span class="nm">1</span>
+        <span class="fn">print</span>(<span class="st">f"Alarma en hora {i+1}: {nivel} m"</span>)
+
+promedio = total / <span class="fn">len</span>(niveles)
+<span class="fn">print</span>(<span class="st">f"Promedio: {promedio} m"</span>)
+<span class="fn">print</span>(<span class="st">f"Alarmas: {alarmas}"</span>)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">i=0 (42.3)</div>
+<input class="esc-line" id="a4_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=1 (50.1)</div>
+<input class="esc-line" id="a4_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=2 (45.8)</div>
+<input class="esc-line" id="a4_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=3 (47.5)</div>
+<input class="esc-line" id="a4_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">promedio</div>
+<input class="esc-line" id="a4_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">alarmas</div>
+<input class="esc-line" id="a4_5" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk4()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a4"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">5</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Listas</span> Algoritmo del maximo — sin max()</div>
+<div class="act-tit">Como cambia "maximo" en cada comparacion?</div>
+</div>
+<div class="act-dif d3">Dificil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Traza el algoritmo del maximo paso a paso. <b>Despues de cada comparacion, anota si "maximo" cambia o no, y por que.</b> Ojo con la condicion: es > (estrictamente mayor), no >=.</p>
+<div class="code">caudales = [<span class="nm">35.0</span>, <span class="nm">28.5</span>, <span class="nm">41.2</span>, <span class="nm">38.7</span>, <span class="nm">41.2</span>]
+
+maximo  = caudales[<span class="nm">0</span>]
+pos_max = <span class="nm">0</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(caudales)):
+    <span class="kw">if</span> caudales[i] > maximo:
+        maximo  = caudales[i]
+        pos_max = i
+
+<span class="fn">print</span>(<span class="st">f"Caudal maximo: {maximo} m3/h"</span>)
+<span class="fn">print</span>(<span class="st">f"Ocurrio en hora: {pos_max + 1}"</span>)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">inicio</div>
+<input class="esc-line" id="a5_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=0  35.0</div>
+<input class="esc-line" id="a5_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=1  28.5</div>
+<input class="esc-line" id="a5_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=2  41.2</div>
+<input class="esc-line" id="a5_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=3  38.7</div>
+<input class="esc-line" id="a5_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=4  41.2</div>
+<input class="esc-line" id="a5_5" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print max</div>
+<input class="esc-line" id="a5_6" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">print hora</div>
+<input class="esc-line" id="a5_7" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk5()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a5"></div>
+</div>
+</div></div>
+</section>
+<section id="h2">
+<div class="hora-hdr hh2"><div class="hora-ico">&#128220;</div><div><div class="hora-tit">Hora 2 &mdash; Pilas (Stack LIFO)</div><div class="hora-sub">4 actividades &middot; push / pop / peek &middot; while &middot; Aplicacion</div></div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">6</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip ca">Pilas</span> push + peek + pop</div>
+<div class="act-tit">LIFO en accion — la pila de estados de la compuerta</div>
+</div>
+<div class="act-dif d1">Facil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Traza las operaciones sobre la pila. <b>Dibuja la pila en el papel despues de cada push y pop</b>. Recordá: el tope es siempre el ultimo elemento (indice -1).</p>
+<div class="code"><span class="cm"># Historial de estados de la compuerta principal</span>
+historial = []
+
+historial.<span class="fn">append</span>(<span class="st">"abierta_25"</span>)   <span class="cm"># push</span>
+historial.<span class="fn">append</span>(<span class="st">"abierta_50"</span>)   <span class="cm"># push</span>
+historial.<span class="fn">append</span>(<span class="st">"cerrada"</span>)       <span class="cm"># push</span>
+historial.<span class="fn">append</span>(<span class="st">"abierta_75"</span>)   <span class="cm"># push</span>
+
+<span class="fn">print</span>(<span class="st">"Tope:"</span>, historial[-<span class="nm">1</span>])    <span class="cm"># peek</span>
+<span class="fn">print</span>(<span class="st">"Largo:"</span>, <span class="fn">len</span>(historial))
+
+ultimo = historial.<span class="fn">pop</span>()         <span class="cm"># pop</span>
+<span class="fn">print</span>(<span class="st">"Desapilo:"</span>, ultimo)
+<span class="fn">print</span>(<span class="st">"Nuevo tope:"</span>, historial[-<span class="nm">1</span>])
+
+historial.<span class="fn">pop</span>()
+historial.<span class="fn">pop</span>()
+<span class="fn">print</span>(<span class="st">"Pila final:"</span>, historial)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">Tope:</div>
+<input class="esc-line" id="a6_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Largo:</div>
+<input class="esc-line" id="a6_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Desapilo:</div>
+<input class="esc-line" id="a6_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Nuevo tope:</div>
+<input class="esc-line" id="a6_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Pila final:</div>
+<input class="esc-line" id="a6_4" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk6()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a6"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">7</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip ca">Pilas</span> Pila con while</div>
+<div class="act-tit">Vaciar la pila — en que orden salen los valores?</div>
+</div>
+<div class="act-dif d2">Medio</div>
+</div>
+<div class="act-body">
+<p class="enunciado">El programa vacia la pila con un while. <b>Anota en que orden salen los elementos</b> y determina el valor final de suma.</p>
+<div class="code">registros = []
+registros.<span class="fn">append</span>(<span class="nm">10</span>)
+registros.<span class="fn">append</span>(<span class="nm">25</span>)
+registros.<span class="fn">append</span>(<span class="nm">8</span>)
+registros.<span class="fn">append</span>(<span class="nm">40</span>)
+registros.<span class="fn">append</span>(<span class="nm">15</span>)
+
+suma = <span class="nm">0</span>
+<span class="kw">while</span> registros:          <span class="cm"># True mientras no este vacia</span>
+    valor = registros.<span class="fn">pop</span>()
+    <span class="fn">print</span>(<span class="st">f"Procesando: {valor}"</span>)
+    suma += valor
+
+<span class="fn">print</span>(<span class="st">f"Total: {suma}"</span>)
+<span class="fn">print</span>(<span class="st">f"Pila: {registros}"</span>)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">1ra iter.</div>
+<input class="esc-line" id="a7_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">2da iter.</div>
+<input class="esc-line" id="a7_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">3ra iter.</div>
+<input class="esc-line" id="a7_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">4ta iter.</div>
+<input class="esc-line" id="a7_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">5ta iter.</div>
+<input class="esc-line" id="a7_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Total:</div>
+<input class="esc-line" id="a7_5" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Pila:</div>
+<input class="esc-line" id="a7_6" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk7()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a7"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">8</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip ca">Pilas</span> Encontrar el error logico</div>
+<div class="act-tit">Codigo con trampa — que esta mal?</div>
+</div>
+<div class="act-dif d3">Dificil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Este codigo <b>tiene un error logico</b>. El programador queria deshacer el ultimo cambio de estado, pero el resultado no es el esperado. Trazalo, encuentra el error y escribe la correccion.</p>
+<div class="code">estado_actual = <span class="st">"cerrada"</span>
+historial = []
+
+<span class="cm"># Operacion 1: abrir al 50%</span>
+estado_actual = <span class="st">"abierta_50"</span>
+historial.<span class="fn">append</span>(estado_actual)
+
+<span class="cm"># Operacion 2: abrir al 100%</span>
+estado_actual = <span class="st">"abierta_100"</span>
+historial.<span class="fn">append</span>(estado_actual)
+
+<span class="cm"># Quiero deshacer la ultima operacion</span>
+estado_actual = historial.<span class="fn">pop</span>()
+<span class="fn">print</span>(<span class="st">f"Estado restaurado: {estado_actual}"</span>)
+<span class="cm"># Esperaba: "abierta_50". Que obtengo realmente?</span></div>
+<div class="escritorio">
+<div class="esc-lbl">Analiza el error</div>
+<p style="font-size:14px;margin-bottom:6px;"><b>Que imprime realmente? Cual es el error? Como se corrige?</b></p>
+<textarea class="resp-area" rows="5" placeholder="El programa imprime...&#10;El error es...&#10;Para corregirlo..."></textarea>
+<br><button class="reveal-btn" onclick="revelar('sol_a8')">Ver solucion</button>
+<div class="solucion" id="sol_a8">Estado restaurado: abierta_100
+
+ERROR: se apila el estado DESPUES de haberlo cambiado.
+El historial guarda [abierta_50, abierta_100].
+pop() devuelve el tope = abierta_100 — que es justo
+el estado que queriamos deshacer, no el anterior.
+
+CORRECCION: apilar ANTES de cambiar el estado:
+    historial.append(estado_actual)  # guardar cerrada
+    estado_actual = "abierta_50"     # despues cambiar
+    historial.append(estado_actual)  # guardar abierta_50
+    estado_actual = "abierta_100"
+    estado_actual = historial.pop()  # recupera abierta_50 OK</div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">9</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip ca">Pilas</span> Pila aplicada</div>
+<div class="act-tit">Invertir una secuencia usando LIFO</div>
+</div>
+<div class="act-dif d2">Medio</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Una aplicacion clasica de la pila es <b>invertir el orden de una secuencia</b>. Traza los dos bucles y determina la salida final.</p>
+<div class="code">secuencia = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>]
+pila = []
+
+<span class="kw">for</span> elem <span class="kw">in</span> secuencia:
+    pila.<span class="fn">append</span>(elem)
+
+resultado = []
+<span class="kw">while</span> pila:
+    resultado.<span class="fn">append</span>(pila.<span class="fn">pop</span>())
+
+<span class="fn">print</span>(<span class="st">"Original :"</span>, secuencia)
+<span class="fn">print</span>(<span class="st">"Invertida:"</span>, resultado)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">Original :</div>
+<input class="esc-line" id="a9_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Invertida:</div>
+<input class="esc-line" id="a9_1" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk9()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a9"></div>
+</div>
+</div></div>
+</section>
+<section id="h3">
+<div class="hora-hdr hh3"><div class="hora-ico">&#128101;</div><div><div class="hora-tit">Hora 3 &mdash; Colas + Integrador</div><div class="hora-sub">4 actividades &middot; FIFO &middot; enqueue / dequeue &middot; Sistema completo</div></div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">10</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cb">Colas</span> enqueue + dequeue</div>
+<div class="act-tit">FIFO en accion — la cola de alertas de la represa</div>
+</div>
+<div class="act-dif d1">Facil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Traza las operaciones sobre la cola. <b>A diferencia de la pila, el frente es el indice 0.</b> pop(0) saca el primero, no el ultimo.</p>
+<div class="code"><span class="cm"># Cola de alertas — se atienden en orden de llegada</span>
+alertas = []
+
+alertas.<span class="fn">append</span>(<span class="st">"nivel_alto"</span>)      <span class="cm"># enqueue</span>
+alertas.<span class="fn">append</span>(<span class="st">"caudal_excesivo"</span>) <span class="cm"># enqueue</span>
+alertas.<span class="fn">append</span>(<span class="st">"sensor_falla"</span>)    <span class="cm"># enqueue</span>
+
+<span class="fn">print</span>(<span class="st">"Frente:"</span>, alertas[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="st">"Cola:"</span>, alertas)
+
+primera = alertas.<span class="fn">pop</span>(<span class="nm">0</span>)          <span class="cm"># dequeue</span>
+<span class="fn">print</span>(<span class="st">"Atendiendo:"</span>, primera)
+<span class="fn">print</span>(<span class="st">"Nuevo frente:"</span>, alertas[<span class="nm">0</span>])
+
+alertas.<span class="fn">pop</span>(<span class="nm">0</span>)
+<span class="fn">print</span>(<span class="st">"Restante:"</span>, alertas)</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">Frente:</div>
+<input class="esc-line" id="a10_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Cola:</div>
+<input class="esc-line" id="a10_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Atendiendo:</div>
+<input class="esc-line" id="a10_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Nuevo frente:</div>
+<input class="esc-line" id="a10_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Restante:</div>
+<input class="esc-line" id="a10_4" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk10()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a10"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">11</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip ca">Pilas</span><span class="chip cb">Colas</span> LIFO vs FIFO — mismo input, salida diferente</div>
+<div class="act-tit">El mismo codigo, estructura diferente — notas la diferencia?</div>
+</div>
+<div class="act-dif d2">Medio</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Dos estructuras reciben los mismos datos. <b>Traza ambas y compara la salida.</b> La diferencia es todo lo que necesitas saber sobre LIFO vs FIFO.</p>
+<div class="code">datos = [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]
+
+<span class="cm"># Estructura 1: PILA</span>
+pila = []
+<span class="kw">for</span> d <span class="kw">in</span> datos: pila.<span class="fn">append</span>(d)
+
+<span class="fn">print</span>(<span class="st">"Pila sale:"</span>, pila.<span class="fn">pop</span>(), pila.<span class="fn">pop</span>())
+
+<span class="cm"># Estructura 2: COLA</span>
+cola = []
+<span class="kw">for</span> d <span class="kw">in</span> datos: cola.<span class="fn">append</span>(d)
+
+<span class="fn">print</span>(<span class="st">"Cola sale:"</span>, cola.<span class="fn">pop</span>(<span class="nm">0</span>), cola.<span class="fn">pop</span>(<span class="nm">0</span>))</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">Pila sale:</div>
+<input class="esc-line" id="a11_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Cola sale:</div>
+<input class="esc-line" id="a11_1" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk11()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a11"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">12</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cb">Colas</span> Cola con prioridad usando insert()</div>
+<div class="act-tit">Las alertas criticas se cuelan al frente</div>
+</div>
+<div class="act-dif d3">Dificil</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Las alertas criticas se insertan al frente de la cola con insert(0). <b>Traza cada llamada a encolar() y determina el orden final.</b></p>
+<div class="code">cola = []
+CRITICO = <span class="st">"CRITICO"</span>
+
+<span class="kw">def</span> <span class="fn">encolar</span>(alerta, tipo):
+    <span class="kw">if</span> tipo == CRITICO:
+        cola.<span class="fn">insert</span>(<span class="nm">0</span>, alerta)   <span class="cm"># al frente</span>
+    <span class="kw">else</span>:
+        cola.<span class="fn">append</span>(alerta)       <span class="cm"># al fondo</span>
+
+<span class="fn">encolar</span>(<span class="st">"sensor_hum"</span>, <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"nivel_bajo"</span>, <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"rotura_bomba"</span>, CRITICO)
+<span class="fn">encolar</span>(<span class="st">"temp_alta"</span>, <span class="st">"normal"</span>)
+<span class="fn">encolar</span>(<span class="st">"inundacion"</span>, CRITICO)
+
+<span class="fn">print</span>(<span class="st">"Cola final:"</span>, cola)
+<span class="fn">print</span>(<span class="st">"Primero:"</span>, cola[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="st">"Ultimo:"</span>, cola[-<span class="nm">1</span>])</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">tras sensor_hum</div>
+<input class="esc-line" id="a12_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">tras nivel_bajo</div>
+<input class="esc-line" id="a12_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">tras rotura(C)</div>
+<input class="esc-line" id="a12_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">tras temp_alta</div>
+<input class="esc-line" id="a12_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">tras inundacion(C)</div>
+<input class="esc-line" id="a12_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Primero:</div>
+<input class="esc-line" id="a12_5" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Ultimo:</div>
+<input class="esc-line" id="a12_6" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk12()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a12"></div>
+</div>
+</div></div>
+<div class="act">
+<div class="act-hdr">
+<div class="act-num">13</div>
+<div class="act-meta">
+<div class="act-tag"><span class="chip cg">Lista</span><span class="chip ca">Pila</span><span class="chip cb">Cola</span> Las tres estructuras juntas</div>
+<div class="act-tit">Sistema completo — la represa en accion</div>
+</div>
+<div class="act-dif d3">Jefe</div>
+</div>
+<div class="act-body">
+<p class="enunciado">Este es el codigo integrador. Combina lista, pila y cola en un mismo programa. <b>Traza el for iteracion por iteracion y determina los 4 ultimos prints.</b> Es el ejercicio mas importante de la practica.</p>
+<div class="code">lecturas  = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span class="nm">50.5</span>, <span class="nm">46.8</span>, <span class="nm">51.0</span>]
+historial = []   <span class="cm"># pila — guarda estados anteriores</span>
+alertas   = []   <span class="cm"># cola — alertas a atender</span>
+LIMITE    = <span class="nm">48.0</span>
+estado    = <span class="st">"normal"</span>
+
+<span class="kw">for</span> i, nivel <span class="kw">in</span> <span class="fn">enumerate</span>(lecturas):
+    historial.<span class="fn">append</span>(estado)           <span class="cm"># push del estado actual</span>
+    <span class="kw">if</span> nivel > LIMITE:
+        estado = <span class="st">"alarma"</span>
+        alertas.<span class="fn">append</span>(<span class="st">f"hora_{i+1}:{nivel}"</span>)
+    <span class="kw">else</span>:
+        estado = <span class="st">"normal"</span>
+
+<span class="fn">print</span>(<span class="st">"Estado final:"</span>,     estado)
+<span class="fn">print</span>(<span class="st">"Alertas:"</span>,           <span class="fn">len</span>(alertas))
+<span class="fn">print</span>(<span class="st">"Primera alerta:"</span>,    alertas[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="st">"Estado en hora 2:"</span>, historial[<span class="nm">1</span>])</div>
+<div class="escritorio">
+<div class="esc-lbl">Completa la salida — una respuesta por casilla</div>
+<div class="esc-grid">
+<div class="esc-row">
+<div class="esc-step">i=0  42.3</div>
+<input class="esc-line" id="a13_0" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=1  45.1</div>
+<input class="esc-line" id="a13_1" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=2  50.5</div>
+<input class="esc-line" id="a13_2" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=3  46.8</div>
+<input class="esc-line" id="a13_3" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">i=4  51.0</div>
+<input class="esc-line" id="a13_4" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Estado final:</div>
+<input class="esc-line" id="a13_5" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Alertas:</div>
+<input class="esc-line" id="a13_6" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Primera alerta:</div>
+<input class="esc-line" id="a13_7" placeholder="?">
+</div>
+<div class="esc-row">
+<div class="esc-step">Estado en hora 2:</div>
+<input class="esc-line" id="a13_8" placeholder="?">
+</div>
+</div>
+<button class="check-btn" onclick="chk13()">&#10003; Verificar</button>
+<div class="esc-fb" id="fb_a13"></div>
+</div>
+</div></div>
+</section>
+</main>
+<footer>
+  Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot;
+  <b>Escuela Industrial N&deg;9 "15 de Noviembre" &middot; El Calafate</b><br>
+  <b>Prof. Pablo Limardo &middot; Departamento ACPI &middot; Ciclo 2026</b>
+</footer>
+
+<script>
+var SECS=['h1','h2','h3'];
+function ir(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+window.addEventListener('scroll',function(){
+  for(var j=SECS.length-1;j>=0;j--){
+    var el=document.getElementById(SECS[j]);
+    if(el&&el.getBoundingClientRect().top<=110){
+      document.querySelectorAll('.nb').forEach(function(b){
+        b.classList.toggle('on',b.getAttribute('data-sec')===SECS[j]);
+      });
+      break;
+    }
+  }
+});
+function revelar(id){document.getElementById(id).classList.toggle('show');}
+function fb(id,ok,msg){var el=document.getElementById(id);el.className='esc-fb show '+(ok?'fb-ok':'fb-mal');el.textContent=msg;}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[\[\]]/g,'');}
+function chk1(){
+  var ans=[];
+  ans.push(document.getElementById('a1_0').value);
+  ans.push(document.getElementById('a1_1').value);
+  ans.push(document.getElementById('a1_2').value);
+  ans.push(document.getElementById('a1_3').value);
+  ans.push(document.getElementById('a1_4').value);
+  ans.push(document.getElementById('a1_5').value);
+  ans.push(document.getElementById('a1_6').value);
+  ans.push(document.getElementById('a1_7').value);
+  var ok=[];
+  ok.push('42.3');
+  ok.push('47.2');
+  ok.push('49.1');
+  ok.push('48.5');
+  ok.push('[44.8, 47.2, 46.0]');
+  ok.push('[42.3, 45.1, 44.8]');
+  ok.push('[46.0, 48.5, 49.1]');
+  ok.push('7');
+  var errors=[];
+  ok.forEach(function(v,i){
+    if(norm(ans[i])!==norm(v))
+      errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a1',true,'Correcto. Slicing [2:5] incluye los indices 2, 3 y 4 (el 5 no entra). [-1] es siempre el ultimo, [-2] el penultimo.');
+  else fb('fb_a1',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk2(){
+  var ans=[];
+  ans.push(document.getElementById('a2_0').value);
+  ans.push(document.getElementById('a2_1').value);
+  ans.push(document.getElementById('a2_2').value);
+  ans.push(document.getElementById('a2_3').value);
+  ans.push(document.getElementById('a2_4').value);
+  var ok=[];
+  ok.push('["nivel alto", "caudal", "sensor B", "temperatura"]');
+  ok.push('temperatura');
+  ok.push('["nivel alto", "caudal", "sensor B"]');
+  ok.push('presion');
+  ok.push('4');
+  var errors=[];
+  ok.forEach(function(v,i){
+    if(norm(ans[i])!==norm(v))
+      errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a2',true,'Correcto. append() agrega al final. pop() sin argumento saca y devuelve el ultimo. insert(0, x) inserta al principio desplazando todo.');
+  else fb('fb_a2',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk3(){
+  var ans=[];
+  ans.push(document.getElementById('a3_0').value);
+  ans.push(document.getElementById('a3_1').value);
+  ans.push(document.getElementById('a3_2').value);
+  ans.push(document.getElementById('a3_3').value);
+  var ok=[];
+  ok.push('[42.3, 44.8, 45.1, 47.2, 48.5]');
+  ok.push('[48.5, 42.3, 47.2, 44.8, 45.1]');
+  ok.push('[48.5, 47.2, 45.1, 44.8, 42.3]');
+  ok.push('[42.3, 44.8, 45.1, 47.2, 48.5]');
+  var errors=[];
+  ok.forEach(function(v,i){
+    if(norm(ans[i])!==norm(v))
+      errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a3',true,'Correcto. sorted() crea una NUEVA lista ordenada, la original no cambia (B = igual que al inicio). sort() modifica la lista en su lugar (C = descendente). copia no cambia porque sort() no la toca (D = igual que A).');
+  else fb('fb_a3',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk4(){
+  var ans=[];
+  ans.push(document.getElementById('a4_0').value);
+  ans.push(document.getElementById('a4_1').value);
+  ans.push(document.getElementById('a4_2').value);
+  ans.push(document.getElementById('a4_3').value);
+  ans.push(document.getElementById('a4_4').value);
+  ans.push(document.getElementById('a4_5').value);
+  var ok=[];
+  ok.push('(nada — 42.3 no supera 48)');
+  ok.push('Alarma en hora 2: 50.1 m');
+  ok.push('(nada — 45.8 no supera 48)');
+  ok.push('(nada — 47.5 no supera 48)');
+  ok.push('Promedio: 46.425 m');
+  ok.push('Alarmas: 1');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a4',true,'Correcto. Solo 50.1 supera el limite de 48.0. enumerate() da indice i y valor nivel juntos. Promedio = (42.3+50.1+45.8+47.5)/4 = 185.7/4 = 46.425.');
+  else fb('fb_a4',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk5(){
+  var ans=[];
+  ans.push(document.getElementById('a5_0').value);
+  ans.push(document.getElementById('a5_1').value);
+  ans.push(document.getElementById('a5_2').value);
+  ans.push(document.getElementById('a5_3').value);
+  ans.push(document.getElementById('a5_4').value);
+  ans.push(document.getElementById('a5_5').value);
+  ans.push(document.getElementById('a5_6').value);
+  ans.push(document.getElementById('a5_7').value);
+  var ok=[];
+  ok.push('maximo=35.0  pos_max=0');
+  ok.push('35.0 > 35.0? NO — maximo=35.0');
+  ok.push('28.5 > 35.0? NO — maximo=35.0');
+  ok.push('41.2 > 35.0? SI — maximo=41.2  pos_max=2');
+  ok.push('38.7 > 41.2? NO — maximo=41.2');
+  ok.push('41.2 > 41.2? NO — maximo=41.2  (igual, no mayor)');
+  ok.push('Caudal maximo: 41.2 m3/h');
+  ok.push('Ocurrio en hora: 3');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a5',true,'Correcto. Maximo: 41.2 en posicion 2 (hora 3). El segundo 41.2 (i=4) NO actualiza porque la condicion es > estrictamente, no >=. Esto es intencional: en caso de empate se queda con el primero.');
+  else fb('fb_a5',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk6(){
+  var ans=[];
+  ans.push(document.getElementById('a6_0').value);
+  ans.push(document.getElementById('a6_1').value);
+  ans.push(document.getElementById('a6_2').value);
+  ans.push(document.getElementById('a6_3').value);
+  ans.push(document.getElementById('a6_4').value);
+  var ok=[];
+  ok.push('Tope: abierta_75');
+  ok.push('Largo: 4');
+  ok.push('Desapilo: abierta_75');
+  ok.push('Nuevo tope: cerrada');
+  ok.push('[\'abierta_25\']');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a6',true,'Correcto. La pila tiene 4 elementos al hacer el peek. pop() saca y devuelve el tope (abierta_75). Despues de 3 pops en total queda solo ["abierta_25"].');
+  else fb('fb_a6',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk7(){
+  var ans=[];
+  ans.push(document.getElementById('a7_0').value);
+  ans.push(document.getElementById('a7_1').value);
+  ans.push(document.getElementById('a7_2').value);
+  ans.push(document.getElementById('a7_3').value);
+  ans.push(document.getElementById('a7_4').value);
+  ans.push(document.getElementById('a7_5').value);
+  ans.push(document.getElementById('a7_6').value);
+  var ok=[];
+  ok.push('Procesando: 15');
+  ok.push('Procesando: 40');
+  ok.push('Procesando: 8');
+  ok.push('Procesando: 25');
+  ok.push('Procesando: 10');
+  ok.push('Total: 98');
+  ok.push('Pila: []');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a7',true,'Correcto. LIFO: el ultimo en entrar es el primero en salir. Entraron en orden 10,25,8,40,15 — salen en orden 15,40,8,25,10. Total = 10+25+8+40+15 = 98. La pila queda vacia.');
+  else fb('fb_a7',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+
+function chk9(){
+  var ans=[];
+  ans.push(document.getElementById('a9_0').value);
+  ans.push(document.getElementById('a9_1').value);
+  var ok=[];
+  ok.push('Original : [1, 2, 3, 4, 5]');
+  ok.push('Invertida: [5, 4, 3, 2, 1]');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a9',true,'Correcto. Original: [1,2,3,4,5] sin cambios. Invertida: [5,4,3,2,1]. LIFO: el 1 entro primero y quedo en el fondo — sale ultimo. El 5 entro ultimo y quedo en el tope — sale primero.');
+  else fb('fb_a9',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk10(){
+  var ans=[];
+  ans.push(document.getElementById('a10_0').value);
+  ans.push(document.getElementById('a10_1').value);
+  ans.push(document.getElementById('a10_2').value);
+  ans.push(document.getElementById('a10_3').value);
+  ans.push(document.getElementById('a10_4').value);
+  var ok=[];
+  ok.push('Frente: nivel_alto');
+  ok.push('[\'nivel_alto\', \'caudal_excesivo\', \'sensor_falla\']');
+  ok.push('Atendiendo: nivel_alto');
+  ok.push('Nuevo frente: caudal_excesivo');
+  ok.push('[\'sensor_falla\']');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a10',true,'Correcto. FIFO: el primero en llegar es el primero en ser atendido. pop(0) siempre saca el frente. Despues de 2 dequeues solo queda sensor_falla.');
+  else fb('fb_a10',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk11(){
+  var ans=[];
+  ans.push(document.getElementById('a11_0').value);
+  ans.push(document.getElementById('a11_1').value);
+  var ok=[];
+  ok.push('Pila sale: D C');
+  ok.push('Cola sale: A B');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a11',true,'Correcto. Pila LIFO: pop() saca el tope — salen D y C (los ultimos en entrar). Cola FIFO: pop(0) saca el frente — salen A y B (los primeros en entrar).');
+  else fb('fb_a11',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk12(){
+  var ans=[];
+  ans.push(document.getElementById('a12_0').value);
+  ans.push(document.getElementById('a12_1').value);
+  ans.push(document.getElementById('a12_2').value);
+  ans.push(document.getElementById('a12_3').value);
+  ans.push(document.getElementById('a12_4').value);
+  ans.push(document.getElementById('a12_5').value);
+  ans.push(document.getElementById('a12_6').value);
+  var ok=[];
+  ok.push('[\'sensor_hum\']');
+  ok.push('[\'sensor_hum\', \'nivel_bajo\']');
+  ok.push('[\'rotura_bomba\', \'sensor_hum\', \'nivel_bajo\']');
+  ok.push('[\'rotura_bomba\', \'sensor_hum\', \'nivel_bajo\', \'temp_alta\']');
+  ok.push('[\'inundacion\', \'rotura_bomba\', \'sensor_hum\', \'nivel_bajo\', \'temp_alta\']');
+  ok.push('Primero: inundacion');
+  ok.push('Ultimo: temp_alta');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a12',true,'Correcto. Cada critico entra al frente con insert(0), desplazando a todos. inundacion es el ultimo critico y queda en [0]. rotura_bomba queda en [1]. Los normales conservan su orden de llegada al fondo.');
+  else fb('fb_a12',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function chk13(){
+  var ans=[];
+  ans.push(document.getElementById('a13_0').value);
+  ans.push(document.getElementById('a13_1').value);
+  ans.push(document.getElementById('a13_2').value);
+  ans.push(document.getElementById('a13_3').value);
+  ans.push(document.getElementById('a13_4').value);
+  ans.push(document.getElementById('a13_5').value);
+  ans.push(document.getElementById('a13_6').value);
+  ans.push(document.getElementById('a13_7').value);
+  ans.push(document.getElementById('a13_8').value);
+  var ok=[];
+  ok.push('estado=normal  sin alerta');
+  ok.push('estado=normal  sin alerta');
+  ok.push('estado=alarma  alerta: hora_3:50.5');
+  ok.push('estado=normal  sin alerta');
+  ok.push('estado=alarma  alerta: hora_5:51.0');
+  ok.push('Estado final: alarma');
+  ok.push('Alertas: 2');
+  ok.push('Primera alerta: hora_3:50.5');
+  ok.push('Estado en hora 2: normal');
+  var errors=[];
+  ok.forEach(function(v,i){
+    var av=norm(ans[i]);var ov=norm(v);
+    var match=av===ov;
+    if(!match){
+      var parts=ov.split(" ");
+      match=parts.filter(function(p){return p.length>2;}).every(function(p){return av.indexOf(p)!==-1;});
+    }
+    if(!match) errors.push("Casilla "+(i+1)+": "+v);
+  });
+  if(errors.length===0) fb('fb_a13',true,'Correcto. Sistema integrado completo.\nEstado final = alarma (51.0 > 48 en la ultima iteracion).\nAlertas en cola: 2 (hora_3:50.5 y hora_5:51.0).\nPrimera alerta: hora_3:50.5 (fue encolada antes).\nhistorial[1] = estado guardado en i=1 = "normal" (45.1 no supera 48).');
+  else fb('fb_a13',false,'Hay '+errors.length+' error(es):\n'+errors.join('\n'));
+}
+function toggleTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(dark){document.documentElement.removeAttribute('data-theme');
+    document.getElementById('themeBtn').textContent='\u263a Oscuro';
+    localStorage.setItem('tAlg4','light');
+  }else{
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';
+    localStorage.setItem('tAlg4','dark');
+  }
+}
+if(localStorage.getItem('tAlg4')==='dark'){
+  document.documentElement.setAttribute('data-theme','dark');
+  document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';
+}
+</script>
+</body>
+</html>
